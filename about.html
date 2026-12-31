@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="يوم كامل بمطبخ كنعان، من العجين قبل الشمس لفنجان القهوة بالليل.">
+        <title>حكايتنا | كنعان</title>
+        <!-- ضبط الوضع الليلي مبكراً قبل ظهور الصفحة -->
+        <script>
+            (function () {
+                var root = document.documentElement;
+                root.classList.add('js', 'no-intro');
+                var t;
+                try { t = localStorage.getItem('theme'); } catch (e) {}
+                if (!t) { t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+                root.setAttribute('data-theme', t);
+                root.setAttribute('data-bs-theme', t);
+                // إذا انقطعت حركة الانتقال بين الصفحات بنكمّل عادي
+                addEventListener('pagereveal', function (e) {
+                    if (!e.viewTransition) return;
+                    e.viewTransition.ready.catch(function () {});
+                    e.viewTransition.finished.catch(function () {});
+                });
+            })();
+        </script>
+        <!-- الصفحة بتظهر لما تجهز كاملة، عشان الانتقال ما يقطّع -->
+        <link rel="expect" href="#pageEnd" blocking="render">
+        <!--  استدعاء ملف البوتوستراب (نسخة RTL)  -->
+        <link href="css/Bootstrapvarsio5.css" rel="stylesheet"/>
+        <!-- ملف أيقونات بوتستراب -->
+        <link rel="stylesheet" href="css/bootstrap-icons.min.css"/>
+        <!-- ملف التنسيقات الخاص بي (ناتج من style.scss) -->
+        <link rel="stylesheet" href="css/style.css"/>
+        <!-- أيقونة الموقع -->
+        <link rel="shortcut icon" href="image/favicon.svg" type="image/svg+xml">
+    </head>
+    <body>
+        <main>
+            <!-- start nav -->
+            <nav class="navbar navbar-expand-lg" id="siteHeader">
+                <div class="container">
+                    <a class="navbar-brand" href="index.html">
+                        <img src="image/logo-mark.svg" alt="">
+                        <p>كنعان</p>
+                    </a>
+                    <!-- القائمة (منسدلة على الجوال) -->
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav">
+                            <li class="nav-item">
+                                <a class="nav-link" href="menu.html">المنيو</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="map.html">خريطة الأكل</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="events.html">العزايم</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="about.html">حكايتنا</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="index.html#book">احجز طاولة</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="buttons">
+                        <button type="button" class="btn btn2" aria-label="تبديل الوضع الليلي">
+                            <i class="bi bi-moon-stars i1"></i>
+                            <i class="bi bi-sun i2"></i>
+                        </button>
+                        <a href="checkout.html" class="btn btn3" id="cartBtn" aria-label="طلبك">
+                            <i class="bi bi-basket2"></i>
+                            <span id="cartCount">0</span>
+                        </a>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="القائمة">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
+                    </div>
+                </div>
+                <!-- خيط التطريز اللي بيتعبى مع السكرول -->
+                <span class="thread" id="thread"></span>
+            </nav>
+            <!-- end nav -->
+            <!-- start day (السما بتتغيّر مع السكرول) -->
+            <section class="day" id="day">
+                <div class="scene">
+                    <span class="sky s1"></span><span class="sky s2"></span><span class="sky s3"></span><span class="sky s4"></span>
+                    <span class="sun"></span><span class="moon"></span>
+                    <svg class="town" viewBox="0 0 1470 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 300V214l60-26 90 18v-46h70v-22a35 35 0 0 1 70 0v22h60v40l80-30 120 26v-66h54v-28a38 38 0 0 1 76 0v28h50v54l110-34 90 30v-44h80v-20a34 34 0 0 1 68 0v20h62v58L1470 212V300z"/><g class="windows"><path d="M246 176v-14a9 9 0 0 1 18 0v14zM180 200v-14a8 8 0 0 1 16 0v14zM585 168v-14a9 9 0 0 1 18 0v14zM640 190v-14a8 8 0 0 1 16 0v14zM980 184v-14a9 9 0 0 1 18 0v14zM1048 190v-12a8 8 0 0 1 16 0v12zM420 220v-12a8 8 0 0 1 16 0v12zM806 200v-12a8 8 0 0 1 16 0v12z"/></g></svg>
+                    <div class="container">
+                        <div class="all">
+                            <div class="div1">
+                                <h1 class="title">يوم بمطبخ كنعان</h1>
+                                <div class="parts">
+                                    <div class="part on">
+                                        <p class="s1">قبل الشمس</p>
+                                        <h2 class="p1">العجين أول واحد بيصحى</h2>
+                                        <p class="p2">طحين وماء وملح، وشوية صبر. بيرتاح تحت القماشة لحد ما يكبر لحاله.</p>
+                                    </div>
+                                    <div class="part">
+                                        <p class="s1">الصبح</p>
+                                        <h2 class="p1">الطابون بيحمى</h2>
+                                        <p class="p2">أول رغيف للمطبخ، نتأكد إنه الحجر جاهز. من التاني وطالع، كله للسفرة.</p>
+                                    </div>
+                                    <div class="part">
+                                        <p class="s1">الضهر</p>
+                                        <h2 class="p1">السدر بيطلع</h2>
+                                        <p class="p2">البصل نزل على الرغيف، والدجاج فوقه، واللوز آخر إشي. وقت الغدا ما حدا بيحكي.</p>
+                                    </div>
+                                    <div class="part">
+                                        <p class="s1">المسا</p>
+                                        <h2 class="p1">القعدة بتطوّل</h2>
+                                        <p class="p2">كنافة سخنة، وفنجان قهوة، والفوانيس مضوية. ما في استعجال.</p>
+                                    </div>
+                                </div>
+                                <div class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+                            </div>
+                            <div class="div2">
+                                <div class="frame">
+                                    <img class="photo on" src="https://images.unsplash.com/photo-1652283321082-72bb2b601abd?q=85&amp;fm=jpg&amp;fit=crop&amp;w=900&amp;h=1200&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.4&amp;fp-z=1" alt="إيدين بتعجن العجين">
+                                    <img class="photo" src="https://images.unsplash.com/photo-1606265698533-c17fc6003934?q=85&amp;fm=jpg&amp;fit=crop&amp;w=900&amp;h=1200&amp;crop=focalpoint&amp;fp-x=0.55&amp;fp-y=0.55&amp;fp-z=1" alt="خبز داخل فرن حجري على النار">
+                                    <img class="photo" src="image/musakhan.jpg" alt="مسخّن جاهز للتقديم">
+                                    <img class="photo" src="https://images.unsplash.com/photo-1661685249316-a06e692e1cb2?q=85&amp;fm=jpg&amp;fit=crop&amp;w=900&amp;h=1200&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.62&amp;fp-z=1.2" alt="فنجان قهوة على مفرش مطرّز أحمر">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end day -->
+            <!-- start oil -->
+            <section class="oil" id="oil">
+                <div class="container">
+                    <div class="all">
+                        <div class="div1" data-anim="reveal">
+                            <img src="https://images.unsplash.com/photo-1635097087993-1dbe24dbc2f9?q=85&amp;fm=jpg&amp;fit=crop&amp;w=1200&amp;h=900" alt="إيدين بتفرّط زيتون" loading="lazy" data-parallax>
+                        </div>
+                        <div class="div2">
+                            <h2 class="p1" data-anim="title">كل إشي بيبدأ من الزيتون</h2>
+                            <p class="p2">بموسم القطف الكل بينزل على الأرض: الكبير بيفرّط، والصغير بيلمّ. ومن هالزيت بنطبخ السنة كلها.</p>
+                            <p class="p3">زيتنا من كروم سلفيت، عصرة أولى على البارد.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end oil -->
+            <!-- start roots -->
+            <section class="roots" id="roots">
+                <div class="container">
+                    <div class="all">
+                        <span class="t1" data-anim="stitch"></span>
+                        <h2 class="p1" data-anim="title">ليش كنعان؟</h2>
+                        <p class="p2">كنعان اسم هالأرض من زمان. اخترناه لأنه الأكل اللي بنطبخه انتقل من إيد لإيد، ولسا على نفس السفرة.</p>
+                        <p class="p3">بلّشت القصة سنة 1987 بطابون واحد بدار ستّي أم عوني، وعشر كراسي قدام الباب. اليوم صار الطابون أكبر والكراسي أكثر، بس الدفتر اللي بنطبخ منه هو نفسه.</p>
+                        <div class="d1">
+                            <a href="index.html#book" class="btn-main">احجز طاولة</a>
+                            <a href="menu.html" class="more">شوف المنيو <i class="bi bi-arrow-left"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end roots -->
+            <!-- start footer -->
+            <footer>
+                <div class="container">
+                    <div class="all">
+                        <ul class="links">
+                            <li><a href="index.html">الرئيسية</a></li>
+                            <li><a href="menu.html">المنيو</a></li>
+                            <li><a href="map.html">خريطة الأكل</a></li>
+                            <li><a href="events.html">العزايم</a></li>
+                            <li><a href="about.html">حكايتنا</a></li>
+                            <li><a href="index.html#book">احجز طاولة</a></li>
+                            <li><a href="checkout.html">طلبك</a></li>
+                        </ul>
+                        <p class="p1">&copy; <span id="year">2026</span> كنعان. تصميم وتطوير <a href="https://github.com/shahed-alloush" target="_blank" rel="noopener">Shahed Alloush</a></p>
+                        <!-- ذكر أصحاب الصور مطلوب حسب الرخصة -->
+                        <p class="p2">الصور من Unsplash و Pexels، والمسخّن: <a href="https://commons.wikimedia.org/wiki/File:Musakhan.jpg">Amaiursancho5</a>، والكنافة: <a href="https://commons.wikimedia.org/wiki/File:Cheese_Soft_Konafah.jpg">Nabeel Nafisah Sweets</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar">CC BY-SA 4.0</a>)، والحمص: <a href="https://commons.wikimedia.org/wiki/File:Lebanon,_Baalbek,_Lebanese_Hummus.jpg">Vyacheslav Argenberg</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.ar">CC BY 4.0</a>)، والفول: <a href="https://commons.wikimedia.org/wiki/File:Foul_Medamas.jpg">avlxyz</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/deed.ar">CC BY-SA 2.0</a>)، مع قص وتعديل بسيط على الألوان.</p>
+                    </div>
+                </div>
+            </footer>
+            <!-- end footer -->
+        </main>
+
+        <!-- الوضع الليلي -->
+        <script src="js/script.js"></script>
+        <!-- مكتبة بوتستراب 5 -->
+        <script src="js/Bootstrapvarsio5.js"></script>
+        <!-- الأكلات والأسعار -->
+        <script src="js/data.js"></script>
+        <!-- مشهد اليوم -->
+        <script src="js/about.js"></script>
+        <!-- ملف الأكواد والتخصيصات الخاصة بي -->
+        <script src="js/custom.js"></script>
+        <span id="pageEnd"></span>
+    </body>
+</html>
