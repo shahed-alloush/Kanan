@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="كل أكلات كنعان: فطور وغدا وحلو ومشروبات. دوّر بالاسم أو المكوّن أو المدينة.">
+        <title>المنيو الكامل | كنعان</title>
+        <!-- ضبط الوضع الليلي مبكراً قبل ظهور الصفحة -->
+        <script>
+            (function () {
+                var root = document.documentElement;
+                root.classList.add('js', 'no-intro');
+                var t;
+                try { t = localStorage.getItem('theme'); } catch (e) {}
+                if (!t) { t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+                root.setAttribute('data-theme', t);
+                root.setAttribute('data-bs-theme', t);
+                // إذا انقطعت حركة الانتقال بين الصفحات بنكمّل عادي
+                addEventListener('pagereveal', function (e) {
+                    if (!e.viewTransition) return;
+                    e.viewTransition.ready.catch(function () {});
+                    e.viewTransition.finished.catch(function () {});
+                });
+            })();
+        </script>
+        <!-- الصفحة بتظهر لما تجهز كاملة، عشان الانتقال ما يقطّع -->
+        <link rel="expect" href="#pageEnd" blocking="render">
+        <!--  استدعاء ملف البوتوستراب (نسخة RTL)  -->
+        <link href="css/Bootstrapvarsio5.css" rel="stylesheet"/>
+        <!-- ملف أيقونات بوتستراب -->
+        <link rel="stylesheet" href="css/bootstrap-icons.min.css"/>
+        <!-- ملف التنسيقات الخاص بي (ناتج من style.scss) -->
+        <link rel="stylesheet" href="css/style.css"/>
+        <!-- أيقونة الموقع -->
+        <link rel="shortcut icon" href="image/favicon.svg" type="image/svg+xml">
+    </head>
+    <body>
+        <main>
+            <!-- start nav -->
+            <nav class="navbar navbar-expand-lg" id="siteHeader">
+                <div class="container">
+                    <a class="navbar-brand" href="index.html">
+                        <img src="image/logo-mark.svg" alt="">
+                        <p>كنعان</p>
+                    </a>
+                    <!-- القائمة (منسدلة على الجوال) -->
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav">
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="menu.html">المنيو</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="map.html">خريطة الأكل</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="events.html">العزايم</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="about.html">حكايتنا</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="index.html#book">احجز طاولة</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="buttons">
+                        <button type="button" class="btn btn2" aria-label="تبديل الوضع الليلي">
+                            <i class="bi bi-moon-stars i1"></i>
+                            <i class="bi bi-sun i2"></i>
+                        </button>
+                        <a href="checkout.html" class="btn btn3" id="cartBtn" aria-label="طلبك">
+                            <i class="bi bi-basket2"></i>
+                            <span id="cartCount">0</span>
+                        </a>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="القائمة">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
+                    </div>
+                </div>
+                <!-- خيط التطريز اللي بيتعبى مع السكرول -->
+                <span class="thread" id="thread"></span>
+            </nav>
+            <!-- end nav -->
+            <!-- start head -->
+            <section class="menuhead" id="top">
+                <div class="container">
+                    <div class="all">
+                        <h1 class="p1">شو جاي على بالك؟</h1>
+                        <div class="d1">
+                            <i class="bi bi-search"></i>
+                            <input type="search" id="menuSearch" placeholder="اسم أكلة أو مكوّن، مثل: سمّاق" aria-label="دوّر بالمنيو" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end head -->
+            <!-- start menufull -->
+            <section class="menufull" id="menufull">
+                <div class="container">
+                    <div class="all">
+                        <!-- الفلتر -->
+                        <div class="div1">
+                            <div class="chips" id="menuCats" role="group" aria-label="نوع الأكل"></div>
+                            <div class="chips c2" id="menuCities" role="group" aria-label="المدينة"></div>
+                        </div>
+                        <p class="count" id="menuCount" role="status" aria-live="polite"></p>
+                        <!-- الكروت بتيجي من js/data.js -->
+                        <div class="dishgrid" id="menuGrid"></div>
+                        <div class="empty" id="menuEmpty" hidden>
+                            <img src="image/logo-mark.svg" alt="">
+                            <h2 class="p1">ما لقينا إشي بهالاسم</h2>
+                            <p class="p2">جرّب كلمة أقصر، أو ارجع لكل الأكلات.</p>
+                            <button type="button" class="btn-main" id="menuReset">كل الأكلات</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end menufull -->
+            <!-- start footer -->
+            <footer>
+                <div class="container">
+                    <div class="all">
+                        <ul class="links">
+                            <li><a href="index.html">الرئيسية</a></li>
+                            <li><a href="menu.html">المنيو</a></li>
+                            <li><a href="map.html">خريطة الأكل</a></li>
+                            <li><a href="events.html">العزايم</a></li>
+                            <li><a href="about.html">حكايتنا</a></li>
+                            <li><a href="index.html#book">احجز طاولة</a></li>
+                            <li><a href="checkout.html">طلبك</a></li>
+                        </ul>
+                        <p class="p1">&copy; <span id="year">2026</span> كنعان. تصميم وتطوير <a href="https://github.com/shahed-alloush" target="_blank" rel="noopener">Shahed Alloush</a></p>
+                        <!-- ذكر أصحاب الصور مطلوب حسب الرخصة -->
+                        <p class="p2">الصور من Unsplash و Pexels، والمسخّن: <a href="https://commons.wikimedia.org/wiki/File:Musakhan.jpg">Amaiursancho5</a>، والكنافة: <a href="https://commons.wikimedia.org/wiki/File:Cheese_Soft_Konafah.jpg">Nabeel Nafisah Sweets</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar">CC BY-SA 4.0</a>)، والحمص: <a href="https://commons.wikimedia.org/wiki/File:Lebanon,_Baalbek,_Lebanese_Hummus.jpg">Vyacheslav Argenberg</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.ar">CC BY 4.0</a>)، والفول: <a href="https://commons.wikimedia.org/wiki/File:Foul_Medamas.jpg">avlxyz</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/deed.ar">CC BY-SA 2.0</a>)، مع قص وتعديل بسيط على الألوان.</p>
+                    </div>
+                </div>
+            </footer>
+            <!-- end footer -->
+        </main>
+
+        <!-- الوضع الليلي -->
+        <script src="js/script.js"></script>
+        <!-- مكتبة بوتستراب 5 -->
+        <script src="js/Bootstrapvarsio5.js"></script>
+        <!-- الأكلات والأسعار -->
+        <script src="js/data.js"></script>
+        <!-- البحث والفلترة -->
+        <script src="js/menu.js"></script>
+        <!-- ملف الأكواد والتخصيصات الخاصة بي -->
+        <script src="js/custom.js"></script>
+        <span id="pageEnd"></span>
+    </body>
+</html>
