@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="كنعان، مطبخ فلسطيني: مسخّن من الطابون، مقلوبة، وكنافة نابلسية. شوف المنيو واحجز طاولتك.">
+        <title>كنعان | مطبخ فلسطيني</title>
+        <!-- ضبط الوضع الليلي مبكراً قبل ظهور الصفحة -->
+        <script>
+            (function () {
+                var root = document.documentElement;
+                root.classList.add('js');
+                var t, seen;
+                try {
+                    t = localStorage.getItem('theme');
+                    seen = sessionStorage.getItem('intro');
+                    sessionStorage.setItem('intro', '1');
+                } catch (e) {}
+                if (!t) { t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+                root.setAttribute('data-theme', t);
+                root.setAttribute('data-bs-theme', t);
+                // باب البداية بيفتح مرة وحدة بكل زيارة
+                if (seen || location.hash) { root.classList.add('no-intro'); }
+            })();
+        </script>
+        <!--  استدعاء ملف البوتوستراب (نسخة RTL)  -->
+        <link href="css/Bootstrapvarsio5.css" rel="stylesheet"/>
+        <!-- ملف أيقونات بوتستراب -->
+        <link rel="stylesheet" href="css/bootstrap-icons.min.css"/>
+        <!-- ملف التنسيقات الخاص بي (ناتج من style.scss) -->
+        <link rel="stylesheet" href="css/style.css"/>
+        <!-- أيقونة الموقع -->
+        <link rel="shortcut icon" href="image/favicon.svg" type="image/svg+xml">
+    </head>
+    <body>
+        <!-- start intro (باب الخشب اللي بيفتح) -->
+        <div class="intro" aria-hidden="true">
+            <span class="d1"></span>
+            <span class="d2"></span>
+            <div class="m1">
+                <img src="image/logo-mark.svg" alt="">
+                <p>كنعان</p>
+            </div>
+        </div>
+        <!-- end intro -->
+        <main>
+            <!-- start nav -->
+            <nav class="navbar navbar-expand-lg" id="siteHeader">
+                <div class="container">
+                    <a class="navbar-brand" href="#home">
+                        <img src="image/logo-mark.svg" alt="">
+                        <p>كنعان</p>
+                    </a>
+                    <!-- القائمة (منسدلة على الجوال) -->
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav">
+                            <li class="nav-item">
+                                <a class="nav-link" href="menu.html">المنيو</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="map.html">خريطة الأكل</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="events.html">العزايم</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="about.html">حكايتنا</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#book">احجز طاولة</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="buttons">
+                        <button type="button" class="btn btn2" aria-label="تبديل الوضع الليلي">
+                            <i class="bi bi-moon-stars i1"></i>
+                            <i class="bi bi-sun i2"></i>
+                        </button>
+                        <a href="checkout.html" class="btn btn3" id="cartBtn" aria-label="طلبك">
+                            <i class="bi bi-basket2"></i>
+                            <span id="cartCount">0</span>
+                        </a>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="القائمة">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
+                    </div>
+                </div>
+                <!-- خيط التطريز اللي بيتعبى مع السكرول -->
+                <span class="thread" id="thread"></span>
+            </nav>
+            <!-- end nav -->
+            <!-- start home -->
+            <section class="home" id="home">
+                <div class="container">
+                    <div class="all">
+                        <div class="div1">
+                            <h1 class="p1">أكل بيوتنا، على أصوله</h1>
+                            <p class="p2">مسخّن من الطابون، مقلوبة بتنقلب قدامك، وكنافة سخنة بعد الغدا.</p>
+                            <div class="d1">
+                                <a href="menu.html" class="a1">شوف المنيو</a>
+                                <a href="#visit" class="a2">وين موقعنا؟</a>
+                            </div>
+                        </div>
+                        <div class="div2">
+                            <svg class="lantern l1" viewBox="0 0 60 170" aria-hidden="true">
+                                <path class="iron" d="M20 2h20M30 0V74M22 74h16M30 74c-9 4-14 10-15 18h30c-1-8-6-14-15-18z"/>
+                                <path class="glass" d="M14 94h32l5 44H9z"/>
+                                <path class="iron line" d="M14 94h32l5 44H9zM30 94v44M21 94l-3 44M39 94l3 44M8 138h44l-5 9H13zM30 147v9"/>
+                            </svg>
+                            <svg class="lantern l2" viewBox="0 0 60 170" aria-hidden="true">
+                                <path class="iron" d="M20 2h20M30 0V74M22 74h16M30 74c-9 4-14 10-15 18h30c-1-8-6-14-15-18z"/>
+                                <path class="glass" d="M14 94h32l5 44H9z"/>
+                                <path class="iron line" d="M14 94h32l5 44H9zM30 94v44M21 94l-3 44M39 94l3 44M8 138h44l-5 9H13zM30 147v9"/>
+                            </svg>
+                            <div class="m1" data-depth="14">
+                                <span class="glow"></span>
+                                <div class="a1">
+                                    <img src="https://images.unsplash.com/photo-1603496987674-79600a000f55?q=85&amp;fm=jpg&amp;fit=crop&amp;w=800&amp;h=1200" alt="مقلوبة: دجاج محمّر على رز">
+                                </div>
+                            </div>
+                            <div class="m2" data-depth="26">
+                                <span class="glow"></span>
+                                <div class="steam"><span></span><span></span><span></span></div>
+                                <div class="a1">
+                                    <img src="image/musakhan.jpg" alt="مسخّن: خبز وبصل بالسمّاق ودجاج محمّر ولوز">
+                                </div>
+                            </div>
+                            <div class="m3" data-depth="14">
+                                <span class="glow"></span>
+                                <div class="a1">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Cheese_Soft_Konafah.jpg" alt="كنافة نابلسية بالجبنة والفستق">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- طاولة الخشب تحت القناطر -->
+                <div class="table1">
+                    <div class="container">
+                        <div class="m1">
+                            <h2 class="p1">مقلوبة</h2>
+                            <p class="p2">رز وباذنجان ودجاج</p>
+                        </div>
+                        <div class="m2">
+                            <h2 class="p1">مسخّن</h2>
+                            <p class="p2">خبز طابون وسمّاق</p>
+                        </div>
+                        <div class="m3">
+                            <h2 class="p1">كنافة</h2>
+                            <p class="p2">جبنة نابلسية وقطر</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end home -->
+            <!-- start story -->
+            <section class="story" id="story">
+                <div class="container">
+                    <div class="all">
+                        <div class="div1" data-anim="title">
+                            <h2 class="p1">زي ما تعلّمناها بالبيت</h2>
+                            <p class="p2">الخبز من الطابون، والزيت زيت زيتون بلدي، والقدرة بتاخد وقتها على النار. ما في وصفة سريعة لأكل العيلة.</p>
+                            <p class="p3">بلّشنا سنة 1987 بطابون واحد بدار ستّي أم عوني، ومن دفترها طلعت كل الوصفات.</p>
+                            <a href="about.html" class="more">يوم كامل بمطبخنا <i class="bi bi-arrow-left"></i></a>
+                        </div>
+                        <div class="div2">
+                            <div class="m1" data-anim="reveal">
+                                <img src="https://images.unsplash.com/photo-1606265698533-c17fc6003934?q=85&amp;fm=jpg&amp;fit=crop&amp;w=1100&amp;h=920&amp;crop=focalpoint&amp;fp-x=0.55&amp;fp-y=0.55&amp;fp-z=1" alt="خبز داخل فرن حجري على النار" loading="lazy" data-parallax>
+                            </div>
+                            <span class="m2" data-anim="stitch-y"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end story -->
+            <!-- start dishes -->
+            <section class="dishes" id="dishes">
+                <div class="container">
+                    <div class="all">
+                        <div class="div1">
+                            <h2 class="p1" data-anim="title">من كل مدينة أكلة</h2>
+                            <div class="d1">
+                                <button type="button" class="a1" id="prevDish" aria-label="الأكلة السابقة"><i class="bi bi-chevron-right"></i></button>
+                                <button type="button" class="a2" id="playDish" aria-label="وقّف الحركة"><i class="bi bi-pause-fill"></i></button>
+                                <button type="button" class="a3" id="nextDish" aria-label="الأكلة التالية"><i class="bi bi-chevron-left"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- السلايدر -->
+                <div class="div2" id="dishTrack">
+                    <div class="slide m1">
+                        <div class="a1">
+                            <img src="image/hummus.jpg" alt="صحن حمص بزيت الزيتون والبقدونس" draggable="false">
+                            <div class="a2">
+                                <div class="s1">
+                                    <h3 class="p1"><a href="dish.html?id=hummus">صحن حمص</a></h3>
+                                    <p class="p2">من عكا: طحينة وليمون وزيت زيتون</p>
+                                </div>
+                                <button type="button" class="s2" data-add="hummus">أضف للطلب</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide m2">
+                        <div class="a1">
+                            <img src="image/musakhan.jpg" alt="مسخّن: خبز وبصل بالسمّاق ودجاج محمّر" draggable="false">
+                            <div class="a2">
+                                <div class="s1">
+                                    <h3 class="p1"><a href="dish.html?id=musakhan">مسخّن</a></h3>
+                                    <p class="p2">من جنين: خبز طابون وبصل بالسمّاق ودجاج محمّر</p>
+                                </div>
+                                <button type="button" class="s2" data-add="musakhan">أضف للطلب</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide m3">
+                        <div class="a1">
+                            <img src="https://images.unsplash.com/photo-1634324092526-91f5e878b72f?q=85&amp;fm=jpg&amp;fit=crop&amp;w=1520&amp;h=960" alt="رز ولحمة وحمص وثوم" draggable="false">
+                            <div class="a2">
+                                <div class="s1">
+                                    <h3 class="p1"><a href="dish.html?id=qidreh">قدرة خليلية</a></h3>
+                                    <p class="p2">من الخليل: رز ولحمة وحمص وثوم بقدرة فخّار</p>
+                                </div>
+                                <button type="button" class="s2" data-add="qidreh">أضف للطلب</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide m4">
+                        <div class="a1">
+                            <img src="https://images.unsplash.com/photo-1677497121406-c8590012c485?q=85&amp;fm=jpg&amp;fit=crop&amp;w=1520&amp;h=960&amp;crop=focalpoint&amp;fp-x=0.49&amp;fp-y=0.55&amp;fp-z=1.5&amp;bri=12" alt="جمبري بزبدية فخّار" draggable="false">
+                            <div class="a2">
+                                <div class="s1">
+                                    <h3 class="p1"><a href="dish.html?id=zibdiyeh">زبدية جمبري</a></h3>
+                                    <p class="p2">من غزة: جمبري وبندورة وفلفل بزبدية فخّار</p>
+                                </div>
+                                <button type="button" class="s2" data-add="zibdiyeh">أضف للطلب</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide m5">
+                        <div class="a1">
+                            <img src="https://images.unsplash.com/photo-1661081090288-fd8ffc486dd7?q=85&amp;fm=jpg&amp;fit=crop&amp;w=1520&amp;h=960" alt="سمكة كاملة على رز مع ليمون" draggable="false">
+                            <div class="a2">
+                                <div class="s1">
+                                    <h3 class="p1"><a href="dish.html?id=sayadieh">صيّادية</a></h3>
+                                    <p class="p2">من يافا: سمك ورز وبصل محمّر</p>
+                                </div>
+                                <button type="button" class="s2" data-add="sayadieh">أضف للطلب</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide m6">
+                        <div class="a1">
+                            <img src="https://images.unsplash.com/photo-1785398606165-4b8f011d70d0?q=85&amp;fm=jpg&amp;fit=crop&amp;w=1520&amp;h=960" alt="كعك بالسمسم" draggable="false">
+                            <div class="a2">
+                                <div class="s1">
+                                    <h3 class="p1"><a href="dish.html?id=kaak">كعك القدس</a></h3>
+                                    <p class="p2">من القدس: كعك بالسمسم مع بيض وفلافل وزعتر</p>
+                                </div>
+                                <button type="button" class="s2" data-add="kaak">أضف للطلب</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- المدن -->
+                <div class="div3" id="dishTabs" role="group" aria-label="اختر مدينة">
+                    <button type="button" class="m1" aria-pressed="false">عكا</button>
+                    <button type="button" class="m2 active" aria-pressed="true">جنين</button>
+                    <button type="button" class="m3" aria-pressed="false">الخليل</button>
+                    <button type="button" class="m4" aria-pressed="false">غزة</button>
+                    <button type="button" class="m5" aria-pressed="false">يافا</button>
+                    <button type="button" class="m6" aria-pressed="false">القدس</button>
+                </div>
+                <div class="container">
+                    <a href="map.html" class="more">شوفها على خريطة فلسطين <i class="bi bi-arrow-left"></i></a>
+                </div>
+            </section>
+            <!-- end dishes -->
+            <!-- start steps -->
+            <section class="steps" id="steps">
+                <div class="container">
+                    <div class="all">
+                        <div class="div1" data-anim="title">
+                            <h2 class="p1">كيف بنعمل المسخّن</h2>
+                            <p class="p2">أربع خطوات، من العجين لسفرتك.</p>
+                        </div>
+                        <div class="div2">
+                            <div class="m1" data-anim="arch">
+                                <div class="a1">
+                                    <img src="https://images.unsplash.com/photo-1652283321082-72bb2b601abd?q=85&amp;fm=jpg&amp;fit=crop&amp;w=800&amp;h=1000&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.4&amp;fp-z=1" alt="إيدين بتعجن العجين" loading="lazy">
+                                </div>
+                                <span class="a2">1</span>
+                                <h3 class="p1">العجين</h3>
+                                <p class="p2">طحين وماء وملح، وبيرتاح العجين قبل الخبز.</p>
+                            </div>
+                            <div class="m2" data-anim="arch">
+                                <div class="a1">
+                                    <img src="https://images.unsplash.com/photo-1663335654781-5ff2b8e2ec6a?q=85&amp;fm=jpg&amp;fit=crop&amp;w=800&amp;h=1000&amp;crop=focalpoint&amp;fp-x=0.57&amp;fp-y=0.6&amp;fp-z=1" alt="رغيف على النار" loading="lazy">
+                                </div>
+                                <span class="a2">2</span>
+                                <h3 class="p1">الطابون</h3>
+                                <p class="p2">الرغيف على الحجر السخن لحد ما يتقمّر.</p>
+                            </div>
+                            <div class="m3" data-anim="arch">
+                                <div class="a1">
+                                    <img src="https://images.unsplash.com/photo-1742845794669-3ff1b66b8483?q=85&amp;fm=jpg&amp;fit=crop&amp;w=800&amp;h=1000" alt="بصل أحمر مفروم" loading="lazy">
+                                </div>
+                                <span class="a2">3</span>
+                                <h3 class="p1">البصل والسمّاق</h3>
+                                <p class="p2">بصل كتير، زيت زيتون، وسمّاق على نار هادية.</p>
+                            </div>
+                            <div class="m4" data-anim="arch">
+                                <div class="a1">
+                                    <img src="image/musakhan.jpg" alt="مسخّن جاهز للتقديم" loading="lazy">
+                                </div>
+                                <span class="a2">4</span>
+                                <h3 class="p1">التقديم</h3>
+                                <p class="p2">الدجاج المحمّر فوق الرغيف، ولوز، وعالسفرة.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end steps -->
+            <!-- start menu -->
+            <section class="menu" id="menu">
+                <div class="container">
+                    <div class="all">
+                        <span class="t1" data-anim="stitch"></span>
+                        <h2 class="div1" data-anim="title">المنيو</h2>
+                        <div class="div2">
+                            <div class="m1">
+                                <h3 class="p1">الفطور</h3>
+                                <ul>
+                                    <li data-anim="row">
+                                        <p class="s1"><a href="dish.html?id=hummus">صحن حمص</a></p>
+                                        <span class="s2"></span>
+                                        <p class="s3" data-price="hummus">10 ₪</p>
+                                        <button type="button" class="s4" data-add="hummus" aria-label="أضف صحن حمص للطلب">+</button>
+                                    </li>
+                                    <li data-anim="row">
+                                        <p class="s1"><a href="dish.html?id=foul">فول مدمّس</a></p>
+                                        <span class="s2"></span>
+                                        <p class="s3" data-price="foul">10 ₪</p>
+                                        <button type="button" class="s4" data-add="foul" aria-label="أضف فول مدمّس للطلب">+</button>
+                                    </li>
+                                    <li data-anim="row">
+                                        <p class="s1"><a href="dish.html?id=falafel">فلافل</a></p>
+                                        <span class="s2"></span>
+                                        <p class="s3" data-price="falafel">5 ₪</p>
+                                        <button type="button" class="s4" data-add="falafel" aria-label="أضف فلافل للطلب">+</button>
+                                    </li>
+                                    <li data-anim="row">
+                                        <p class="s1"><a href="dish.html?id=kaak">كعك القدس</a></p>
+                                        <span class="s2"></span>
+                                        <p class="s3" data-price="kaak">8 ₪</p>
+                                        <button type="button" class="s4" data-add="kaak" aria-label="أضف كعك القدس للطلب">+</button>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="m2">
+                                <h3 class="p1">الغدا</h3>
+                                <ul>
+                                    <li data-anim="row">
+                                        <p class="s1"><a href="dish.html?id=musakhan">مسخّن</a></p>
+                                        <span class="s2"></span>
+                                        <p class="s3" data-price="musakhan">35 ₪</p>
+                                        <button type="button" class="s4" data-add="musakhan" aria-label="أضف مسخّن للطلب">+</button>
+                                    </li>
+                                    <li data-anim="row">
+                                        <p class="s1"><a href="dish.html?id=maqluba">مقلوبة</a></p>
+                                        <span class="s2"></span>
+                                        <p class="s3" data-price="maqluba">35 ₪</p>
+                                        <button type="button" class="s4" data-add="maqluba" aria-label="أضف مقلوبة للطلب">+</button>
+                                    </li>
+                                    <li data-anim="row">
+                                        <p class="s1"><a href="dish.html?id=qidreh">قدرة خليلية</a></p>
+                                        <span class="s2"></span>
+                                        <p class="s3" data-price="qidreh">45 ₪</p>
+                                        <button type="button" class="s4" data-add="qidreh" aria-label="أضف قدرة خليلية للطلب">+</button>
+                                    </li>
+                                    <li data-anim="row">
+                                        <p class="s1"><a href="dish.html?id=sumaqiyya">سمّاقية</a></p>
+                                        <span class="s2"></span>
+                                        <p class="s3" data-price="sumaqiyya">25 ₪</p>
+                                        <button type="button" class="s4" data-add="sumaqiyya" aria-label="أضف سمّاقية للطلب">+</button>
+                                    </li>
+                                    <li data-anim="row">
+                                        <p class="s1"><a href="dish.html?id=sayadieh">صيّادية</a></p>
+                                        <span class="s2"></span>
+                                        <p class="s3" data-price="sayadieh">45 ₪</p>
+                                        <button type="button" class="s4" data-add="sayadieh" aria-label="أضف صيّادية للطلب">+</button>
+                                    </li>
+                                    <li data-anim="row">
+                                        <p class="s1"><a href="dish.html?id=zibdiyeh">زبدية جمبري</a></p>
+                                        <span class="s2"></span>
+                                        <p class="s3" data-price="zibdiyeh">50 ₪</p>
+                                        <button type="button" class="s4" data-add="zibdiyeh" aria-label="أضف زبدية جمبري للطلب">+</button>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="m3">
+                                <h3 class="p1">الحلو</h3>
+                                <ul>
+                                    <li data-anim="row">
+                                        <p class="s1"><a href="dish.html?id=knafeh">كنافة نابلسية</a></p>
+                                        <span class="s2"></span>
+                                        <p class="s3" data-price="knafeh">10 ₪</p>
+                                        <button type="button" class="s4" data-add="knafeh" aria-label="أضف كنافة نابلسية للطلب">+</button>
+                                    </li>
+                                    <li data-anim="row">
+                                        <p class="s1"><a href="dish.html?id=harisa">هريسة</a></p>
+                                        <span class="s2"></span>
+                                        <p class="s3" data-price="harisa">6 ₪</p>
+                                        <button type="button" class="s4" data-add="harisa" aria-label="أضف هريسة للطلب">+</button>
+                                    </li>
+                                    <li data-anim="row">
+                                        <p class="s1"><a href="dish.html?id=qatayef">قطايف</a></p>
+                                        <span class="s2"></span>
+                                        <p class="s3" data-price="qatayef">12 ₪</p>
+                                        <button type="button" class="s4" data-add="qatayef" aria-label="أضف قطايف للطلب">+</button>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="div3">
+                            <a href="menu.html" class="more">المنيو كامل بالصور <i class="bi bi-arrow-left"></i></a>
+                        </div>
+                        <span class="t2" data-anim="stitch"></span>
+                    </div>
+                </div>
+            </section>
+            <!-- end menu -->
+            <!-- start family -->
+            <section class="family" id="family">
+                <div class="container">
+                    <div class="all">
+                        <div class="div1" data-anim="title">
+                            <h2 class="p1">سفرة العيلة</h2>
+                            <p class="p2">اختار على عدد اللمّة، وإحنا بنجهّزها إلك.</p>
+                        </div>
+                        <div class="div2">
+                            <div class="m1" data-anim="side">
+                                <div class="a1">
+                                    <p class="p1" data-count="4">4</p>
+                                    <p class="p2">أشخاص</p>
+                                </div>
+                                <div class="a2">
+                                    <h3 class="p1">لمّة الجمعة</h3>
+                                    <p class="p2">مقلوبة كبيرة، سلطة عربية، ولبن</p>
+                                </div>
+                                <p class="a3" data-price="friday">140 ₪</p>
+                                <button type="button" class="a4" data-add="friday">أضف للطلب</button>
+                            </div>
+                            <div class="m2" data-anim="side">
+                                <div class="a1">
+                                    <p class="p1" data-count="6">6</p>
+                                    <p class="p2">أشخاص</p>
+                                </div>
+                                <div class="a2">
+                                    <h3 class="p1">سدر مسخّن</h3>
+                                    <p class="p2">6 أرغفة مسخّن، شوربة عدس، ولبن</p>
+                                </div>
+                                <p class="a3" data-price="sidr">200 ₪</p>
+                                <button type="button" class="a4" data-add="sidr">أضف للطلب</button>
+                            </div>
+                            <div class="m3" data-anim="side">
+                                <div class="a1">
+                                    <p class="p1" data-count="10">10</p>
+                                    <p class="p2">أشخاص</p>
+                                </div>
+                                <div class="a2">
+                                    <h3 class="p1">العزومة الكبيرة</h3>
+                                    <p class="p2">قدرة خليلية، مسخّن، سلطات، وصينية كنافة</p>
+                                </div>
+                                <p class="a3" data-price="azoomeh">420 ₪</p>
+                                <button type="button" class="a4" data-add="azoomeh">أضف للطلب</button>
+                            </div>
+                        </div>
+                        <a href="events.html" class="more">عندك عرس أو عزومة أكبر؟ احسبها هون <i class="bi bi-arrow-left"></i></a>
+                    </div>
+                </div>
+            </section>
+            <!-- end family -->
+            <!-- start inside -->
+            <section class="inside" id="inside">
+                <div class="container">
+                    <div class="all">
+                        <div class="div1" data-anim="title">
+                            <h2 class="p1">من جوّا المطعم</h2>
+                            <p class="p2">حجر وخشب وضو دافي، وقعدة بتطوّل.</p>
+                        </div>
+                        <div class="div2">
+                            <div class="m1" data-anim="reveal">
+                                <img src="https://images.unsplash.com/photo-1739310754673-0435477375e8?q=85&amp;fm=jpg&amp;fit=crop&amp;w=1200&amp;h=1060&amp;crop=focalpoint&amp;fp-x=0.8&amp;fp-y=0.52&amp;fp-z=2" alt="صالة بقناطر حجر وطاولات خشب" loading="lazy" data-parallax>
+                            </div>
+                            <div class="m2">
+                                <div class="a1" data-anim="reveal">
+                                    <img src="https://images.unsplash.com/photo-1604579278540-db35e2fa658a?q=85&amp;fm=jpg&amp;fit=crop&amp;w=800&amp;h=750&amp;crop=focalpoint&amp;fp-x=0.62&amp;fp-y=0.35&amp;fp-z=1.5" alt="سفرة بأواني نحاس وفخّار" loading="lazy" data-parallax>
+                                </div>
+                                <div class="a2" data-anim="reveal">
+                                    <img src="https://images.unsplash.com/photo-1737455338808-9679bc6a8fb8?q=85&amp;fm=jpg&amp;fit=crop&amp;w=800&amp;h=750" alt="خبز طازة عند الفرن" loading="lazy" data-parallax>
+                                </div>
+                            </div>
+                            <div class="m3" data-anim="reveal">
+                                <img src="https://images.unsplash.com/photo-1550585167-7634ca7de884?q=85&amp;fm=jpg&amp;fit=crop&amp;w=700&amp;h=1120&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.48&amp;fp-z=1.35" alt="مدخل بقناطر حجر" loading="lazy" data-parallax>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end inside -->
+            <!-- start book -->
+            <section class="book" id="book">
+                <div class="container">
+                    <div class="all">
+                        <span class="t1" data-anim="stitch"></span>
+                        <div class="div1" data-anim="title">
+                            <h2 class="p1">احجز طاولتك</h2>
+                            <p class="p2">عبّي التفاصيل، وبيوصلنا الحجز على واتساب لنأكّده معك.</p>
+                        </div>
+                        <form class="div2" id="bookForm" novalidate>
+                            <div class="m1">
+                                <label for="bookName">الاسم</label>
+                                <input type="text" id="bookName" autocomplete="name" required>
+                            </div>
+                            <div class="m2">
+                                <p class="s1" id="guestsLabel">عدد الأشخاص</p>
+                                <div class="s2" role="group" aria-labelledby="guestsLabel">
+                                    <button type="button" id="guestsLess" aria-label="شخص أقل">−</button>
+                                    <p id="guests" aria-live="polite">4</p>
+                                    <button type="button" id="guestsMore" aria-label="شخص زيادة">+</button>
+                                </div>
+                            </div>
+                            <div class="m3">
+                                <label for="bookDay">اليوم</label>
+                                <input type="date" id="bookDay" required>
+                            </div>
+                            <div class="m4">
+                                <label for="bookTime">الساعة</label>
+                                <input type="time" id="bookTime" required>
+                            </div>
+                            <button type="submit" class="m5"><i class="bi bi-whatsapp"></i> ابعث الحجز على واتساب</button>
+                            <p class="m6" id="bookMsg" role="status" aria-live="polite"></p>
+                        </form>
+                    </div>
+                </div>
+            </section>
+            <!-- end book -->
+            <!-- start order -->
+            <section class="order">
+                <div class="container">
+                    <div class="all">
+                        <div class="div1" id="order">
+                            <h2 class="p1">طلبك</h2>
+                            <div class="d1" id="cartEmpty">
+                                <p class="p2">السفرة لسا فاضية. أضف أكلة من المنيو وكمّل الطلب.</p>
+                                <a href="menu.html" class="a1">اختار من المنيو</a>
+                            </div>
+                            <div class="d2" id="cartFull" hidden>
+                                <ul id="cartList"></ul>
+                                <a href="checkout.html" class="a1">كمّل الطلب <i class="bi bi-arrow-left"></i></a>
+                            </div>
+                        </div>
+                        <div class="div2" id="visit">
+                            <h2 class="p1">أهلا وسهلا</h2>
+                            <div class="d1">
+                                <p class="s1">العنوان</p>
+                                <p class="s2">البلدة القديمة، رام الله</p>
+                            </div>
+                            <div class="d1">
+                                <p class="s1">الدوام</p>
+                                <p class="s2">كل يوم، 8 الصبح لـ 11 بالليل</p>
+                            </div>
+                            <div class="d1">
+                                <p class="s1">الهاتف</p>
+                                <p class="s2"><bdi dir="ltr">059 000 0000</bdi></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end order -->
+            <!-- start footer -->
+            <footer>
+                <div class="container">
+                    <div class="all">
+                        <ul class="links">
+                            <li><a href="index.html">الرئيسية</a></li>
+                            <li><a href="menu.html">المنيو</a></li>
+                            <li><a href="map.html">خريطة الأكل</a></li>
+                            <li><a href="events.html">العزايم</a></li>
+                            <li><a href="about.html">حكايتنا</a></li>
+                            <li><a href="index.html#book">احجز طاولة</a></li>
+                            <li><a href="checkout.html">طلبك</a></li>
+                        </ul>
+                        <p class="p1">&copy; <span id="year">2026</span> كنعان. تصميم وتطوير <a href="https://github.com/shahed-alloush" target="_blank" rel="noopener">Shahed Alloush</a></p>
+                        <!-- ذكر أصحاب الصور مطلوب حسب الرخصة -->
+                        <p class="p2">الصور من Unsplash و Pexels، والمسخّن: <a href="https://commons.wikimedia.org/wiki/File:Musakhan.jpg">Amaiursancho5</a>، والكنافة: <a href="https://commons.wikimedia.org/wiki/File:Cheese_Soft_Konafah.jpg">Nabeel Nafisah Sweets</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar">CC BY-SA 4.0</a>)، والحمص: <a href="https://commons.wikimedia.org/wiki/File:Lebanon,_Baalbek,_Lebanese_Hummus.jpg">Vyacheslav Argenberg</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.ar">CC BY 4.0</a>)، والفول: <a href="https://commons.wikimedia.org/wiki/File:Foul_Medamas.jpg">avlxyz</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/deed.ar">CC BY-SA 2.0</a>)، مع قص وتعديل بسيط على الألوان.</p>
+                    </div>
+                </div>
+            </footer>
+            <!-- end footer -->
+        </main>
+
+        <!-- الوضع الليلي -->
+        <script src="js/script.js"></script>
+        <!-- مكتبة بوتستراب 5 -->
+        <script src="js/Bootstrapvarsio5.js"></script>
+        <!-- الأكلات والأسعار -->
+        <script src="js/data.js"></script>
+        <!-- ملف الأكواد والتخصيصات الخاصة بي -->
+        <script src="js/custom.js"></script>
+    </body>
+</html>
