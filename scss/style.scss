@@ -1,0 +1,2943 @@
+@use "sass:math";
+
+// ---------- لوحة الألوان ----------
+$stone:    #E9DBBF;
+$cream:    #F7EEDC;
+$sand:     #EFE1C6;
+$paper:    #FFF9EC;
+$ink:      #2E1B10;
+$brown:    #5E4632;
+$red:      #8E1B20;
+$red-2:    #6F1217;
+$olive:    #434A24;
+$wood:     #3A2216;
+$gold:     #E9C77F;
+$light:    #FFF3DC;
+$line:     #CDB284;
+
+$transition: all 0.25s ease;
+$ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+// ---------- سر الريسبونسيف ----------
+// fluid(أصغر حجم على الجوال، أكبر حجم على اللاب)
+// الحجم بيتغيّر لحاله مع عرض الشاشة، فالتصميم بيضل نفسه على كل الأجهزة
+@function fluid($min, $max, $from: 360px, $to: 1440px) {
+    $slope: math.div($max - $min, $to - $from);
+    $base: math.div(math.round(($min - $slope * $from) * 100), 100);
+    $vw: math.div(math.round($slope * 10000), 100) * 1vw;
+    @return clamp(#{$min}, calc(#{$base} + #{$vw}), #{$max});
+}
+
+// حدود الشاشات
+$bp-lg: 991.98px;
+$bp-sm: 575.98px;
+
+@mixin down($bp) {
+    @media (max-width: $bp) {
+        @content;
+    }
+}
+@mixin title($min, $max, $lh: 1.4) {
+    font-family: 'ArefRuqaa-Bold', serif;
+    font-weight: 700;
+    font-size: fluid($min, $max);
+    line-height: $lh;
+}
+@mixin button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    border: 0;
+    background-color: $red;
+    color: #FFF6E6;
+    font-family: 'Tajawal-Bold', sans-serif;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+    transition: $transition;
+    &:hover {
+        background-color: $red-2;
+        color: #FFF6E6;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(142, 27, 32, 0.3);
+    }
+    &:active {
+        transform: translateY(0) scale(0.97);
+    }
+}
+@mixin wood {
+    background-color: $wood;
+    background-image: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.28) 0 2px, transparent 2px 136px), repeating-linear-gradient(90deg, rgba(255, 214, 160, 0.035) 0 3px, transparent 3px 11px);
+}
+@mixin tatreez {
+    background-image: url('../image/tatreez.svg');
+    background-size: fluid(27px, 54px) fluid(27px, 54px);
+}
+
+// start global
+* {
+    margin: 0;
+    padding: 0;
+    outline: none;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: fluid(52px, 84px);
+}
+ul,
+ol {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+a {
+    text-decoration: none;
+}
+// بوتستراب يعطي مسافة تحت الفقرات والعناوين، فنلغيها
+p,
+h1,
+h2,
+h3 {
+    margin: 0;
+}
+img {
+    max-width: 100%;
+    display: block;
+}
+// توسيط أيقونات بوتستراب
+.bi {
+    line-height: 1;
+    &::before {
+        display: block;
+        vertical-align: 0;
+    }
+}
+[hidden] {
+    display: none !important;
+}
+@font-face {
+    font-family: 'ArefRuqaa-Bold';
+    src: url('../fonts/ArefRuqaa-Bold-arabic.woff2') format('woff2');
+    unicode-range: U+0600-06FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'ArefRuqaa-Bold';
+    src: url('../fonts/ArefRuqaa-Bold-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+2000-200B, U+2010-206F;
+    font-display: swap;
+}
+@each $w in Regular, Medium, Bold {
+    @font-face {
+        font-family: 'Tajawal-#{$w}';
+        src: url('../fonts/Tajawal-#{$w}-arabic.woff2') format('woff2');
+        unicode-range: U+0600-06FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+        font-display: swap;
+    }
+    @font-face {
+        font-family: 'Tajawal-#{$w}';
+        src: url('../fonts/Tajawal-#{$w}-latin.woff2') format('woff2');
+        unicode-range: U+0000-00FF, U+2000-200B, U+2010-206F, U+2212;
+        font-display: swap;
+    }
+}
+html,body {
+    font-family: 'Tajawal-Regular', sans-serif;
+    font-size: fluid(12px, 18px);
+    line-height: 1.65;
+    color: $ink;
+    background-color: $cream;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+}
+body {
+    overflow-x: hidden;
+}
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+// عرض المحتوى بالنص
+.container {
+    max-width: 1240px;
+    padding-left: fluid(12px, 24px);
+    padding-right: fluid(12px, 24px);
+}
+// الإطار اللي بيطلع لما تتنقلي بالكيبورد (Tab)
+:focus-visible {
+    outline: 3px solid #C8963E;
+    outline-offset: 3px;
+}
+// end global
+
+// ======index.html :: start======
+// start intro
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: none;
+    perspective: 1600px;
+    pointer-events: none;
+    .d1, .d2 {
+        @include wood;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 50.2%;
+        box-shadow: inset 0 0 0 fluid(8px, 18px) #2A170E, inset 0 0 0 fluid(10px, 22px) #6B4326;
+        animation: 1.1s cubic-bezier(0.7, 0, 0.25, 1) 1.15s both;
+    }
+    .d1 {
+        right: 0;
+        transform-origin: right center;
+        animation-name: doorRight;
+    }
+    .d2 {
+        left: 0;
+        transform-origin: left center;
+        animation-name: doorLeft;
+    }
+    .m1 {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        animation: introLogo 1.5s ease both;
+        img {
+            width: fluid(84px, 130px);
+        }
+        p {
+            @include title(48px, 80px);
+            color: $light;
+        }
+    }
+}
+html.js:not(.no-intro) .intro {
+    display: block;
+    animation: introEnd 0s linear 2.3s forwards;
+}
+// end intro
+
+// start nav
+nav {
+    position: sticky !important;
+    top: 0;
+    z-index: 1030;
+    padding: fluid(8px, 14px) 0 !important;
+    background-color: rgba(233, 219, 191, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: box-shadow 0.25s ease;
+    // يضيفه custom.js لما ننزل بالسكرول
+    &.scrolled {
+        box-shadow: 0 4px 18px rgba(46, 27, 16, 0.12);
+    }
+    .container {
+        display: flex;
+        flex-wrap: nowrap !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: fluid(6px, 24px);
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: fluid(4px, 10px);
+            margin: 0;
+            padding: 0;
+            img {
+                width: fluid(20px, 42px);
+                transition: transform 0.6s $ease;
+            }
+            p {
+                @include title(19px, 40px, 1.3);
+                color: $ink;
+            }
+            &:hover img {
+                transform: rotateY(180deg);
+            }
+        }
+        ul {
+            display: flex;
+            flex-direction: row;
+            gap: fluid(1px, 10px);
+            li a {
+                position: relative;
+                padding: fluid(8px, 10px) fluid(3px, 12px) !important;
+                font-family: 'Tajawal-Bold';
+                font-weight: 700;
+                font-size: fluid(10.5px, 18px);
+                white-space: nowrap;
+                color: $ink;
+                // خط أحمر بينسحب تحت الرابط
+                &::after {
+                    content: "";
+                    position: absolute;
+                    right: fluid(3px, 12px);
+                    left: fluid(3px, 12px);
+                    bottom: fluid(4px, 6px);
+                    height: 2px;
+                    background-color: $red;
+                    transform: scaleX(0);
+                    transform-origin: right;
+                    transition: transform 0.35s $ease;
+                }
+                &:hover, &.active {
+                    color: $red;
+                    &::after {
+                        transform: scaleX(1);
+                    }
+                }
+            }
+        }
+        .buttons {
+            display: flex;
+            align-items: center;
+            gap: fluid(3px, 10px);
+            .btn2, .btn3 {
+                position: relative;
+                width: fluid(28px, 46px);
+                height: fluid(28px, 46px);
+                padding: 0;
+                border: 0;
+                border-radius: 50%;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: fluid(13px, 20px);
+                color: $ink;
+                transition: $transition;
+                &:hover {
+                    background-color: rgba(142, 27, 32, 0.1);
+                    color: $red;
+                }
+            }
+            // زر القائمة، بيتحوّل لعلامة X لما تنفتح
+            .navbar-toggler {
+                display: none;
+                border: 0;
+                border-radius: 50%;
+                &:focus {
+                    box-shadow: none;
+                }
+                span {
+                    width: 22px;
+                    height: 2.5px;
+                    background-color: $ink;
+                    transition: transform 0.35s $ease, opacity 0.2s ease;
+                }
+                &[aria-expanded="true"] span {
+                    &:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+                    &:nth-child(2) { opacity: 0; }
+                    &:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+                }
+            }
+            .btn2 {
+                .i2 {
+                    display: none;
+                }
+                &:hover i {
+                    animation: swing 0.7s ease;
+                }
+            }
+            .btn3 {
+                background-color: $red;
+                color: #FFF6E6;
+                &:hover {
+                    background-color: $red-2;
+                    color: #FFF6E6;
+                }
+                span {
+                    position: absolute;
+                    top: -0.35em;
+                    left: -0.35em;
+                    min-width: 1.6em;
+                    height: 1.6em;
+                    border-radius: 1em;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    background-color: $gold;
+                    color: $ink;
+                    font-family: 'Tajawal-Bold';
+                    font-size: fluid(9px, 13px);
+                    line-height: 1;
+                }
+                // يضيفه custom.js لما توصل الأكلة للسلة
+                &.bump {
+                    animation: bump 0.5s ease;
+                }
+            }
+        }
+    }
+    // خيط التطريز
+    .thread {
+        position: absolute;
+        right: 0;
+        left: 0;
+        bottom: 0;
+        height: fluid(3px, 4px);
+        background: repeating-linear-gradient(90deg, $red 0 9px, transparent 9px 13px);
+        clip-path: inset(0 0 0 calc(100% - var(--p, 0) * 100%));
+    }
+}
+// end nav
+
+// start home
+.home {
+    position: relative;
+    overflow: hidden;
+    background-color: $stone;
+    // حيط الحجر
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient($stone 30%, transparent 52%), url('../image/stone.svg') center top / fluid(130px, 260px) auto;
+    }
+    > .container {
+        position: relative;
+        .all {
+            .div1 {
+                padding: fluid(26px, 44px) 0 fluid(26px, 52px);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: fluid(8px, 16px);
+                text-align: center;
+                .p1 {
+                    @include title(37px, 108px, 1.35);
+                    color: $ink;
+                    span {
+                        display: inline-block;
+                        overflow: hidden;
+                        padding: 0.12em 0.1em 0.2em;
+                        margin: -0.12em -0.1em -0.2em;
+                        vertical-align: top;
+                        b {
+                            display: inline-block;
+                            font-weight: 700;
+                        }
+                    }
+                }
+                .p2 {
+                    max-width: 36em;
+                    font-size: fluid(12px, 21px);
+                }
+                .d1 {
+                    display: flex;
+                    gap: fluid(8px, 14px);
+                    padding-top: fluid(4px, 8px);
+                    .a1, .a2 {
+                        @include button;
+                        padding: fluid(9px, 14px) fluid(18px, 30px);
+                        font-size: fluid(12px, 18px);
+                    }
+                    .a2 {
+                        background-color: $cream;
+                        color: $ink;
+                        &:hover {
+                            background-color: $paper;
+                            color: $red;
+                            box-shadow: 0 10px 22px rgba(46, 27, 16, 0.14);
+                        }
+                    }
+                }
+            }
+            .div2 {
+                position: relative;
+                display: flex;
+                align-items: flex-end;
+                justify-content: center;
+                gap: fluid(8px, 32px);
+                .m1, .m2, .m3 {
+                    position: relative;
+                    width: 24.5%;
+                    transform: translate3d(var(--mx, 0), var(--my, 0), 0);
+                    transition: transform 0.5s ease-out;
+                    // إطار الحجر
+                    .a1 {
+                        position: relative;
+                        overflow: hidden;
+                        padding: fluid(5px, 16px) fluid(5px, 16px) 0;
+                        background-color: $line;
+                        border-radius: 999px 999px 0 0;
+                        box-shadow: inset 0 0 0 2px #B49664;
+                        img {
+                            width: 100%;
+                            aspect-ratio: 3 / 4.5;
+                            object-fit: cover;
+                            border-radius: 999px 999px 0 0;
+                            background-color: #7A4A20;
+                        }
+                    }
+                }
+                .m2 {
+                    width: 33.5%;
+                    z-index: 1;
+                    .a1 img {
+                        aspect-ratio: 3 / 4.3;
+                    }
+                }
+                .m3 .a1 img {
+                    object-position: 96% 50%;
+                }
+                // ضو القنطرة بالليل
+                .glow {
+                    position: absolute;
+                    inset: -28% -40% 0;
+                    background: radial-gradient(closest-side, rgba(255, 184, 84, 0.42), transparent);
+                    opacity: 0;
+                    pointer-events: none;
+                }
+                // بخار الأكل
+                .steam {
+                    position: absolute;
+                    z-index: 2;
+                    right: 20%;
+                    left: 20%;
+                    top: 16%;
+                    height: 50%;
+                    pointer-events: none;
+                    span {
+                        position: absolute;
+                        bottom: 0;
+                        width: 26%;
+                        height: 70%;
+                        border-radius: 50%;
+                        background: radial-gradient(closest-side, rgba(255, 255, 255, 0.55), transparent);
+                        filter: blur(fluid(4px, 10px));
+                        opacity: 0;
+                        animation: steam 5s ease-in infinite;
+                        &:nth-child(1) { right: 6%; }
+                        &:nth-child(2) { right: 38%; animation-delay: 1.6s; }
+                        &:nth-child(3) { right: 68%; animation-delay: 3.1s; }
+                    }
+                }
+                // الفوانيس
+                .lantern {
+                    position: absolute;
+                    z-index: 2;
+                    top: fluid(-34px, -70px);
+                    width: fluid(20px, 58px);
+                    transform-origin: 50% 0;
+                    animation: hang 5s ease-in-out infinite;
+                    .iron {
+                        fill: $wood;
+                        stroke: $wood;
+                        stroke-width: 2.5;
+                        &.line { fill: none; }
+                    }
+                    .glass {
+                        fill: rgba(255, 243, 220, 0.5);
+                        transition: fill 0.6s ease;
+                    }
+                }
+                .l1 { right: 0.5%; }
+                .l2 { left: 0.5%; animation-delay: -2.2s; }
+            }
+        }
+    }
+    .table1 {
+        @include wood;
+        position: relative;
+        z-index: 2;
+        border-top: fluid(5px, 10px) solid #5B3822;
+        color: $light;
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: fluid(8px, 32px);
+            padding-top: fluid(8px, 20px);
+            padding-bottom: fluid(12px, 26px);
+            .m1, .m2, .m3 {
+                width: 24.5%;
+                text-align: center;
+                .p1 {
+                    @include title(20px, 42px, 1.5);
+                }
+                .p2 {
+                    font-size: fluid(10px, 17px);
+                    line-height: 1.5;
+                    color: $gold;
+                }
+            }
+            .m2 {
+                width: 33.5%;
+            }
+        }
+    }
+}
+// end home
+
+// start story
+.story {
+    padding: fluid(36px, 96px) 0;
+    background-color: $cream;
+    .container .all {
+        display: flex;
+        align-items: center;
+        gap: fluid(14px, 72px);
+        .div1 {
+            flex: 1;
+            .p1 {
+                @include title(23px, 68px);
+                margin-bottom: fluid(6px, 18px);
+            }
+            .p2 {
+                font-size: fluid(11.5px, 20px);
+                margin-bottom: fluid(6px, 18px);
+            }
+            .p3 {
+                font-size: fluid(10.5px, 18px);
+                color: $brown;
+            }
+        }
+        .div2 {
+            width: 47%;
+            display: flex;
+            .m1 {
+                flex: 1;
+                overflow: hidden;
+                aspect-ratio: 1.12;
+                background-color: #6B4326;
+            }
+            .m2 {
+                @include tatreez;
+                width: fluid(27px, 54px);
+                background-color: $paper;
+                background-repeat: repeat-y;
+            }
+        }
+    }
+}
+// الصور اللي بتتحرك جوا إطارها مع السكرول
+[data-parallax] {
+    width: 100%;
+    height: 120%;
+    max-width: none;
+    object-fit: cover;
+    transform: translateY(calc(-8% + var(--y, 0%)));
+}
+// end story
+
+// start dishes
+.dishes {
+    padding: fluid(32px, 84px) 0 fluid(30px, 80px);
+    background-color: $sand;
+    overflow: hidden;
+    .container .all .div1 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        .p1 {
+            @include title(28px, 68px);
+        }
+        .d1 {
+            display: flex;
+            gap: fluid(6px, 12px);
+            button {
+                width: fluid(32px, 54px);
+                height: fluid(32px, 54px);
+                border: 2px solid $red;
+                border-radius: 50%;
+                background-color: transparent;
+                color: $red;
+                font-size: fluid(14px, 22px);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: $transition;
+                &:hover {
+                    background-color: $red;
+                    color: #FFF6E6;
+                    transform: scale(1.08);
+                }
+            }
+        }
+    }
+    .div2 {
+        --w: min(62vw, 780px);
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        padding: fluid(14px, 34px) calc(50% - var(--w) / 2) fluid(18px, 44px);
+        &::-webkit-scrollbar {
+            display: none;
+        }
+        .slide {
+            flex: 0 0 var(--w);
+            scroll-snap-align: center;
+            // --d و --a بيحسبهم custom.js حسب بُعد الكرت عن النص
+            .a1 {
+                background-color: $paper;
+                box-shadow: 0 fluid(8px, 22px) fluid(18px, 50px) rgba(46, 27, 16, 0.22);
+                opacity: calc(1 - var(--a, 0) * 0.45);
+                transform: perspective(1400px) translateX(calc(var(--d, 0) * -9%)) rotateY(calc(var(--d, 0) * -32deg)) scale(calc(1 - var(--a, 0) * 0.14));
+                img {
+                    width: 100%;
+                    aspect-ratio: 16 / 10;
+                    object-fit: cover;
+                    background-color: #7A4A20;
+                }
+                .a2 {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: fluid(8px, 24px);
+                    padding: fluid(8px, 16px) fluid(10px, 32px) fluid(12px, 26px);
+                    .p1 {
+                        @include title(23px, 54px, 1.5);
+                    }
+                    .p2 {
+                        font-size: fluid(10.5px, 18px);
+                        line-height: 1.5;
+                        color: $brown;
+                    }
+                    .s2 {
+                        @include button;
+                        padding: fluid(8px, 14px) fluid(10px, 26px);
+                        font-size: fluid(11px, 18px);
+                    }
+                }
+            }
+        }
+    }
+    .div3 {
+        display: flex;
+        justify-content: center;
+        gap: fluid(2px, 8px);
+        button {
+            position: relative;
+            overflow: hidden;
+            padding: fluid(7px, 10px) fluid(9px, 24px);
+            border: 0;
+            background-color: transparent;
+            color: $ink;
+            font-family: 'Tajawal-Bold';
+            font-size: fluid(12px, 19px);
+            transition: $transition;
+            &:hover {
+                color: $red;
+            }
+            &.active {
+                background-color: $red;
+                color: #FFF6E6;
+                // خط الوقت الباقي للأكلة الجاية
+                &::after {
+                    content: "";
+                    position: absolute;
+                    right: 0;
+                    left: 0;
+                    bottom: 0;
+                    height: fluid(2px, 4px);
+                    background-color: $gold;
+                    transform: scaleX(0);
+                    transform-origin: right;
+                }
+            }
+        }
+        &.run .active::after {
+            animation: timeLine 4.5s linear;
+        }
+    }
+}
+// end dishes
+
+// start steps
+.steps {
+    padding: fluid(34px, 88px) 0 fluid(36px, 96px);
+    background-color: $olive;
+    color: #FFF6E6;
+    .container .all {
+        .div1 {
+            margin-bottom: fluid(18px, 44px);
+            .p1 {
+                @include title(28px, 68px);
+            }
+            .p2 {
+                font-size: fluid(12px, 20px);
+                color: #E8E3C6;
+            }
+        }
+        .div2 {
+            position: relative;
+            display: flex;
+            gap: fluid(8px, 26px);
+            .m1, .m2, .m3, .m4 {
+                flex: 1;
+                min-width: 0;
+                text-align: center;
+                .a1 {
+                    overflow: hidden;
+                    aspect-ratio: 4 / 5;
+                    border-radius: 999px 999px 0 0;
+                    background-color: #5C6335;
+                    img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        transition: transform 0.8s $ease;
+                    }
+                }
+                &:hover .a1 img {
+                    transform: scale(1.08);
+                }
+                .a2 {
+                    position: relative;
+                    z-index: 1;
+                    width: fluid(24px, 62px);
+                    height: fluid(24px, 62px);
+                    margin: fluid(-12px, -31px) auto fluid(2px, 6px);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 50%;
+                    background-color: $gold;
+                    color: $ink;
+                    box-shadow: 0 0 0 fluid(2px, 5px) $olive;
+                    font-family: 'Tajawal-Bold';
+                    font-size: fluid(13px, 30px);
+                    line-height: 1;
+                }
+                .p1 {
+                    @include title(16px, 38px, 1.6);
+                    white-space: nowrap;
+                }
+                .p2 {
+                    font-size: fluid(10px, 18px);
+                    line-height: 1.5;
+                    color: #E8E3C6;
+                }
+            }
+            .m4 .a1 img {
+                object-position: 30% 60%;
+            }
+        }
+    }
+}
+// end steps
+
+// start menu
+.menu {
+    padding: fluid(30px, 88px) 0;
+    background-color: $red;
+    .container {
+        max-width: 1128px;
+        .all {
+            background-color: $paper;
+            box-shadow: 0 fluid(10px, 30px) fluid(24px, 70px) rgba(0, 0, 0, 0.28);
+            .t1, .t2 {
+                @include tatreez;
+                display: block;
+                height: fluid(27px, 54px);
+                background-repeat: repeat-x;
+                background-position: center;
+            }
+            .div1 {
+                @include title(34px, 78px);
+                padding-top: fluid(10px, 32px);
+                text-align: center;
+            }
+            .div2 {
+                display: flex;
+                gap: fluid(10px, 48px);
+                padding: fluid(8px, 24px) fluid(10px, 56px) fluid(18px, 52px);
+                .m1, .m2, .m3 {
+                    flex: 1;
+                    min-width: 0;
+                    .p1 {
+                        @include title(20px, 42px, 1.5);
+                        color: $red;
+                    }
+                    li {
+                        display: flex;
+                        align-items: center;
+                        gap: fluid(3px, 12px);
+                        padding: fluid(3px, 8px) 0;
+                        .s1 {
+                            font-family: 'Tajawal-Bold';
+                            font-size: fluid(11px, 20px);
+                            line-height: 1.35;
+                        }
+                        .s2 {
+                            flex: 1;
+                            border-bottom: 2px dotted #B99B6B;
+                        }
+                        .s3 {
+                            font-size: fluid(9.5px, 17px);
+                            white-space: nowrap;
+                            color: $brown;
+                        }
+                        .s4 {
+                            flex: none;
+                            width: fluid(24px, 46px);
+                            height: fluid(24px, 46px);
+                            border: 0;
+                            border-radius: 50%;
+                            background-color: $sand;
+                            color: $red;
+                            font-family: 'Tajawal-Bold';
+                            font-size: fluid(13px, 20px);
+                            line-height: 1;
+                            transition: $transition;
+                            &:hover, &.on {
+                                background-color: $red;
+                                color: $paper;
+                            }
+                            &:hover {
+                                transform: rotate(90deg);
+                            }
+                            &.on:hover {
+                                transform: scale(1.1);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+// end menu
+
+// start family
+.family {
+    padding: fluid(34px, 88px) 0 fluid(30px, 84px);
+    background-color: $cream;
+    .container .all {
+        .div1 {
+            margin-bottom: fluid(12px, 28px);
+            .p1 {
+                @include title(28px, 68px);
+            }
+            .p2 {
+                font-size: fluid(12px, 20px);
+                color: $brown;
+            }
+        }
+        .div2 {
+            .m1, .m2, .m3 {
+                display: flex;
+                align-items: center;
+                gap: fluid(8px, 36px);
+                padding: fluid(10px, 22px) fluid(4px, 16px);
+                border-top: 2px solid $line;
+                transition: background-color 0.3s ease;
+                &:hover {
+                    background-color: $sand;
+                }
+                .a1 {
+                    width: fluid(72px, 146px);
+                    display: flex;
+                    align-items: baseline;
+                    gap: fluid(4px, 10px);
+                    color: $red;
+                    .p1 {
+                        font-family: 'Tajawal-Bold';
+                        font-size: fluid(30px, 76px);
+                        line-height: 1.1;
+                        font-variant-numeric: tabular-nums;
+                    }
+                    .p2 {
+                        font-family: 'Tajawal-Bold';
+                        font-size: fluid(10px, 18px);
+                    }
+                }
+                .a2 {
+                    flex: 1;
+                    min-width: 0;
+                    .p1 {
+                        @include title(21px, 48px, 1.5);
+                    }
+                    .p2 {
+                        font-size: fluid(10.5px, 19px);
+                        line-height: 1.5;
+                        color: $brown;
+                    }
+                }
+                .a3 {
+                    font-family: 'Tajawal-Bold';
+                    font-size: fluid(10.5px, 19px);
+                    white-space: nowrap;
+                }
+                .a4 {
+                    @include button;
+                    padding: fluid(8px, 14px) fluid(9px, 26px);
+                    font-size: fluid(11px, 18px);
+                }
+            }
+        }
+    }
+}
+// end family
+
+// start inside
+.inside {
+    padding: fluid(34px, 88px) 0 fluid(36px, 96px);
+    background-color: $sand;
+    .container .all {
+        .div1 {
+            margin-bottom: fluid(16px, 40px);
+            .p1 {
+                @include title(28px, 68px);
+            }
+            .p2 {
+                font-size: fluid(12px, 20px);
+                color: $brown;
+            }
+        }
+        .div2 {
+            display: flex;
+            gap: fluid(7px, 20px);
+            height: fluid(200px, 540px);
+            .m1, .m3, .a1, .a2 {
+                overflow: hidden;
+                background-color: #6B4326;
+            }
+            .m1 {
+                flex: 2.1;
+            }
+            .m2 {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                gap: fluid(7px, 20px);
+                .a1, .a2 {
+                    flex: 1;
+                    min-height: 0;
+                }
+            }
+            .m3 {
+                flex: 1.1;
+                border-radius: 999px 999px 0 0;
+            }
+        }
+    }
+}
+// end inside
+
+// start book
+.book {
+    position: relative;
+    padding: fluid(30px, 88px) 0;
+    background: $stone url('../image/stone.svg') center top / fluid(130px, 260px) auto;
+    .container {
+        max-width: 912px;
+        .all {
+            background-color: $paper;
+            box-shadow: 0 fluid(8px, 24px) fluid(20px, 60px) rgba(46, 27, 16, 0.18);
+            .t1 {
+                @include tatreez;
+                display: block;
+                height: fluid(27px, 54px);
+                background-repeat: repeat-x;
+                background-position: center;
+            }
+            .div1 {
+                padding: fluid(12px, 32px) fluid(14px, 64px) 0;
+                text-align: center;
+                .p1 {
+                    @include title(30px, 72px);
+                }
+                .p2 {
+                    font-size: fluid(12px, 20px);
+                    color: $brown;
+                }
+            }
+            .div2 {
+                display: flex;
+                flex-wrap: wrap;
+                gap: fluid(10px, 22px);
+                padding: fluid(12px, 28px) fluid(14px, 64px) fluid(18px, 48px);
+                .m1, .m2, .m3, .m4 {
+                    width: calc((100% - #{fluid(10px, 22px)}) / 2);
+                    min-width: 0;
+                    label, .s1 {
+                        display: block;
+                        margin-bottom: fluid(2px, 6px);
+                        font-family: 'Tajawal-Bold';
+                        font-size: fluid(12px, 18px);
+                    }
+                    input {
+                        width: 100%;
+                        min-width: 0;
+                        height: fluid(40px, 56px);
+                        padding: 0 fluid(8px, 14px);
+                        border: 2px solid #A98A58;
+                        border-radius: 0;
+                        background-color: #FFFFFF;
+                        color: $ink;
+                        font-family: 'Tajawal-Medium', sans-serif;
+                        // 16px أو أكبر، عشان الآيفون ما يعمل زوم لحاله
+                        font-size: 16px;
+                        transition: border-color 0.25s ease, box-shadow 0.25s ease;
+                        &:focus {
+                            border-color: $red;
+                            box-shadow: 0 0 0 4px rgba(142, 27, 32, 0.14);
+                        }
+                        &[aria-invalid="true"] {
+                            border-color: #C0262D;
+                        }
+                    }
+                    .s2 {
+                        display: flex;
+                        align-items: center;
+                        gap: fluid(10px, 18px);
+                        height: fluid(40px, 56px);
+                        button {
+                            width: fluid(36px, 54px);
+                            height: fluid(36px, 54px);
+                            border: 2px solid $red;
+                            border-radius: 50%;
+                            background-color: transparent;
+                            color: $red;
+                            font-size: fluid(18px, 26px);
+                            line-height: 1;
+                            transition: $transition;
+                            &:hover {
+                                background-color: $red;
+                                color: $paper;
+                            }
+                        }
+                        p {
+                            min-width: 1.6em;
+                            text-align: center;
+                            font-family: 'Tajawal-Bold';
+                            font-size: fluid(18px, 30px);
+                        }
+                    }
+                }
+                .m5 {
+                    @include button;
+                    width: 100%;
+                    padding: fluid(11px, 17px);
+                    font-size: fluid(13px, 20px);
+                }
+                .m6 {
+                    width: 100%;
+                    min-height: 1.6em;
+                    text-align: center;
+                    font-family: 'Tajawal-Medium';
+                    font-size: fluid(12px, 18px);
+                    &.success { color: $olive; }
+                    &.error { color: #A81F25; }
+                }
+            }
+        }
+    }
+}
+// end book
+
+// start order
+.order {
+    @include wood;
+    padding: fluid(28px, 76px) 0 fluid(30px, 84px);
+    color: $light;
+    .container .all {
+        display: flex;
+        gap: fluid(18px, 80px);
+        .div1 {
+            flex: 1.3;
+            min-width: 0;
+        }
+        .div2 {
+            flex: 1;
+            min-width: 0;
+        }
+        .p1 {
+            @include title(26px, 64px);
+            margin-bottom: fluid(4px, 14px);
+        }
+        .p2 {
+            max-width: 24em;
+            margin-bottom: fluid(10px, 18px);
+            font-size: fluid(12px, 20px);
+        }
+        .a1 {
+            @include button;
+            padding: fluid(9px, 14px) fluid(12px, 28px);
+            background-color: $gold;
+            color: $ink;
+            font-size: fluid(11px, 18px);
+            &:hover {
+                background-color: #F3D898;
+                color: $ink;
+                box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+            }
+        }
+        ul {
+            margin-bottom: fluid(10px, 20px);
+            li {
+                display: flex;
+                align-items: center;
+                gap: fluid(5px, 14px);
+                padding: fluid(5px, 9px) 0;
+                border-bottom: 1px solid rgba(233, 199, 127, 0.25);
+                animation: rowIn 0.35s $ease;
+                p {
+                    flex: 1;
+                    font-family: 'Tajawal-Bold';
+                    font-size: fluid(12px, 20px);
+                    line-height: 1.35;
+                }
+                span {
+                    min-width: 1.4em;
+                    text-align: center;
+                    font-family: 'Tajawal-Bold';
+                }
+                button {
+                    width: fluid(27px, 44px);
+                    height: fluid(27px, 44px);
+                    border: 2px solid $gold;
+                    border-radius: 50%;
+                    background-color: transparent;
+                    color: $light;
+                    font-size: fluid(14px, 22px);
+                    line-height: 1;
+                    transition: $transition;
+                    &:hover {
+                        background-color: $gold;
+                        color: $ink;
+                    }
+                }
+            }
+        }
+        .div2 .d1 {
+            display: flex;
+            gap: fluid(10px, 28px);
+            padding: fluid(2px, 5px) 0;
+            font-size: fluid(12px, 20px);
+            .s1 {
+                width: 3.4em;
+                color: $gold;
+            }
+        }
+    }
+}
+// end order
+
+// start footer
+footer {
+    padding: fluid(12px, 22px) 0;
+    background-color: #2A170E;
+    color: #D9C4A0;
+    text-align: center;
+    .container .all {
+        a {
+            color: $gold;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            &:hover {
+                color: $light;
+            }
+        }
+        .p1 {
+            font-size: fluid(12px, 17px);
+        }
+        .p2 {
+            font-size: fluid(10px, 14px);
+        }
+    }
+}
+// end footer
+// ======index.html :: end======
+
+// ---------- ألوان الصفحات الفرعية ----------
+// الصفحات الجديدة بتستعمل هالمتغيرات، والوضع الليلي بيبدّل قيمها بس (آخر الملف)
+:root {
+    --bg: #{$cream};
+    --alt: #{$sand};
+    --wall: #{$stone};
+    --paper: #{$paper};
+    --ink: #{$ink};
+    --muted: #{$brown};
+    --red: #{$red};          // للنصوص والحدود
+    --red-bg: #{$red};       // للأزرار
+    --line: #{$line};
+    --soft: #{$sand};        // خلفية الأزرار الهادية
+    --accent: #{$red};       // المختار
+    --frame: #{$line};       // إطار القناطر
+    --frame-2: #B49664;
+    --edge: #{$wood};        // إطار البحث وأزرار الاختيار
+    --pick: #{$wood};
+    --pick-text: #{$light};
+    --field: #FFFFFF;
+    --field-line: #A98A58;
+    --stone: url('../image/stone.svg');
+    --tatreez: url('../image/tatreez.svg');
+}
+@mixin wall {
+    background: var(--wall) var(--stone) center top / fluid(130px, 260px) auto;
+}
+@mixin band($h: true) {
+    display: block;
+    background-image: var(--tatreez);
+    background-size: fluid(27px, 54px) fluid(27px, 54px);
+    @if $h {
+        height: fluid(27px, 54px);
+        background-repeat: repeat-x;
+        background-position: center;
+    } @else {
+        width: fluid(27px, 54px);
+        background-repeat: repeat-y;
+    }
+}
+@mixin arch {
+    padding: fluid(4px, 12px) fluid(4px, 12px) 0;
+    background-color: var(--frame);
+    border-radius: 999px 999px 0 0;
+    box-shadow: inset 0 0 0 2px var(--frame-2);
+}
+
+// ======عناصر مشتركة :: start======
+// الصفحات القصيرة بتعبّي الشاشة والفوتر بيضل تحت
+main:has(> .foodmap, > .pay) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    > section { flex: 1 0 auto; }
+}
+.btn-main {
+    @include button;
+    padding: fluid(11px, 15px) fluid(18px, 32px);
+    font-size: fluid(13px, 19px);
+    background-color: var(--red-bg);
+}
+.btn-gold {
+    @include button;
+    padding: fluid(10px, 15px) fluid(8px, 28px);
+    font-size: fluid(12px, 19px);
+    background-color: $gold;
+    color: $ink;
+    &:hover {
+        background-color: #F3D898;
+        color: $ink;
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+    }
+}
+// رابط "شوف أكثر"
+.more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    padding: 0.35em 0;
+    border: 0;
+    background: linear-gradient(currentColor, currentColor) right bottom / 100% 2px no-repeat;
+    color: var(--red);
+    font-family: 'Tajawal-Bold';
+    font-size: fluid(12px, 19px);
+    transition: background-size 0.35s $ease;
+    i {
+        font-size: 0.85em;
+        transition: transform 0.35s $ease;
+    }
+    &:hover {
+        color: var(--red);
+        background-size: 35% 2px;
+        i.bi-arrow-left { transform: translateX(-6px); }
+    }
+}
+.dishes .more, .family .more { margin-top: fluid(12px, 30px); }
+.story .more { margin-top: fluid(6px, 18px); }
+.dishes .more { display: flex; width: fit-content; margin-right: auto; margin-left: auto; }
+.menu .div3 { padding-bottom: fluid(18px, 44px); text-align: center; }
+.dishes h3 a, .menu .s1 a {
+    color: inherit;
+    &:hover { color: var(--red); }
+}
+// أزرار الاختيار
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: fluid(5px, 10px);
+    button {
+        padding: fluid(7px, 10px) fluid(11px, 22px);
+        border: 2px solid var(--line);
+        background-color: transparent;
+        color: var(--ink);
+        font-family: 'Tajawal-Bold';
+        font-size: fluid(12.5px, 18px);
+        line-height: 1.3;
+        transition: $transition;
+        &:hover { border-color: var(--accent); }
+        &.active {
+            background-color: var(--red-bg);
+            border-color: var(--red-bg);
+            color: #FFF6E6;
+        }
+    }
+}
+// زر زائد / ناقص
+.step {
+    display: flex;
+    align-items: center;
+    gap: fluid(4px, 12px);
+    button {
+        width: fluid(32px, 48px);
+        height: fluid(32px, 48px);
+        border: 2px solid $gold;
+        border-radius: 50%;
+        background-color: transparent;
+        color: $light;
+        font-size: fluid(16px, 24px);
+        line-height: 1;
+        transition: $transition;
+        &:hover { background-color: $gold; color: $ink; }
+    }
+    p {
+        min-width: 1.3em;
+        text-align: center;
+        font-family: 'Tajawal-Bold';
+        font-size: fluid(16px, 28px);
+        line-height: 1.2;
+    }
+}
+// مكان الصورة لما ما يكون في صورة
+.nophoto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: fluid(4px, 14px);
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(111, 18, 23, 0.8), rgba(111, 18, 23, 0.8)), var(--tatreez) center / fluid(27px, 54px);
+    color: $gold;
+    img {
+        width: 34% !important;
+        height: auto !important;
+    }
+    b {
+        font-family: 'Tajawal-Medium';
+        font-weight: 500;
+        font-size: fluid(10px, 17px);
+    }
+}
+// صورة مقرّبة على جزء منها
+.crop {
+    display: block;
+    overflow: hidden;
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+// كروت الأكلات
+.dishgrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: fluid(20px, 56px) fluid(9px, 36px);
+}
+.dish {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    .a1 {
+        @include arch;
+        display: block;
+        > img, > .nophoto, > .crop {
+            display: flex;
+            width: 100%;
+            aspect-ratio: 5 / 6;
+            object-fit: cover;
+            border-radius: 999px 999px 0 0;
+            background-color: #7A4A20;
+            transition: transform 0.8s $ease;
+        }
+        overflow: hidden;
+    }
+    &:hover .a1 > img, &:hover .a1 > .crop { transform: scale(1.06); }
+    .a2 {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        border-top: fluid(3px, 7px) solid $wood;
+        padding-top: fluid(5px, 12px);
+    }
+    .p1 {
+        @include title(17px, 38px, 1.45);
+        a { color: var(--ink); }
+        a:hover { color: var(--red); }
+    }
+    .p2 {
+        flex: 1;
+        font-size: fluid(10.5px, 17px);
+        line-height: 1.5;
+        color: var(--muted);
+    }
+    .d1 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: fluid(6px, 16px);
+        padding-top: fluid(5px, 10px);
+        .s1 {
+            font-family: 'Tajawal-Bold';
+            font-size: fluid(11.5px, 19px);
+        }
+        .s2 {
+            width: fluid(32px, 46px);
+            height: fluid(32px, 46px);
+            border: 0;
+            border-radius: 50%;
+            background-color: var(--soft);
+            color: var(--red);
+            font-family: 'Tajawal-Bold';
+            font-size: fluid(16px, 21px);
+            line-height: 1;
+            transition: $transition;
+            &:hover, &.on { background-color: var(--red-bg); color: #FFF6E6; }
+            &:hover { transform: rotate(90deg); }
+            &.on:hover { transform: scale(1.1); }
+        }
+    }
+}
+// رسالة "ما في إشي"
+.empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: fluid(6px, 12px);
+    padding: fluid(40px, 90px) 0;
+    text-align: center;
+    img { width: fluid(56px, 96px); }
+    .p1 { @include title(28px, 58px); }
+    .p2 { margin-bottom: fluid(8px, 16px); color: var(--muted); }
+}
+// ======عناصر مشتركة :: end======
+
+// ======menu.html :: start======
+.menuhead {
+    @include wall;
+    padding: fluid(26px, 72px) 0 fluid(28px, 80px);
+    .all {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: fluid(10px, 26px);
+    }
+    .p1 { @include title(36px, 92px, 1.35); }
+    .d1 {
+        position: relative;
+        width: min(100%, 680px);
+        i {
+            position: absolute;
+            top: 50%;
+            right: fluid(14px, 24px);
+            transform: translateY(-50%);
+            font-size: fluid(17px, 24px);
+            color: var(--red);
+        }
+        input {
+            width: 100%;
+            height: fluid(48px, 72px);
+            padding: 0 fluid(42px, 64px) 0 fluid(12px, 20px);
+            border: 3px solid var(--edge);
+            background-color: var(--paper);
+            color: var(--ink);
+            font-family: 'Tajawal-Medium';
+            font-size: fluid(16px, 21px);
+            &::placeholder { color: var(--muted); opacity: 1; }
+            &:focus { box-shadow: 0 0 0 5px rgba(142, 27, 32, 0.18); }
+        }
+    }
+}
+.menufull {
+    padding: fluid(16px, 40px) 0 fluid(44px, 110px);
+    background-color: var(--bg);
+    .div1 {
+        display: flex;
+        flex-direction: column;
+        gap: fluid(7px, 14px);
+    }
+    // المدن أهدى من الأنواع
+    .c2 button {
+        padding: fluid(5px, 6px) fluid(8px, 14px);
+        border-color: transparent;
+        font-family: 'Tajawal-Medium';
+        font-size: fluid(12px, 17px);
+        &:hover { border-color: transparent; color: var(--red); }
+        &.active {
+            background-color: transparent;
+            border-color: transparent transparent var(--accent);
+            color: var(--red);
+        }
+    }
+    .count {
+        min-height: 1.6em;
+        margin: fluid(8px, 20px) 0 fluid(10px, 26px);
+        font-size: fluid(12px, 18px);
+        color: var(--muted);
+    }
+}
+// ======menu.html :: end======
+
+// ======dish.html :: start======
+.dishhero {
+    @include wall;
+    overflow: hidden;
+    > .container .all {
+        display: flex;
+        align-items: flex-end;
+        gap: fluid(14px, 80px);
+        padding-top: fluid(20px, 60px);
+        .div1 {
+            flex: 1.1;
+            min-width: 0;
+            align-self: center;
+            padding-bottom: fluid(18px, 50px);
+            .back {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.4em;
+                padding: 0.5em 0;
+                color: var(--muted);
+                font-family: 'Tajawal-Bold';
+                font-size: fluid(12px, 18px);
+                &:hover { color: var(--red); }
+            }
+            .p1 {
+                @include title(37px, 118px, 1.3);
+                animation: nameIn 0.9s $ease both;
+            }
+            .p2 {
+                margin: fluid(2px, 8px) 0 fluid(6px, 16px);
+                font-size: fluid(13px, 24px);
+                line-height: 1.5;
+            }
+        }
+        .div2 {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            max-width: 480px;
+            .a1 {
+                @include arch;
+                position: relative;
+                padding: fluid(6px, 18px) fluid(6px, 18px) 0;
+                animation: archUp 1s $ease both;
+            }
+            .a2 {
+                overflow: hidden;
+                aspect-ratio: 4 / 5;
+                border-radius: 999px 999px 0 0;
+                background-color: #7A4A20;
+                > img, > .crop {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    transform-origin: var(--zx, 50%) var(--zy, 50%);
+                    transition: transform 0.45s ease;
+                }
+                &.can-zoom { cursor: zoom-in; }
+                &.zoom > img, &.zoom > .crop { transform: scale(2.2); }
+            }
+            .glow {
+                position: absolute;
+                inset: -25% -30% 0;
+                background: radial-gradient(closest-side, rgba(255, 184, 84, 0.42), transparent);
+                opacity: 0;
+                pointer-events: none;
+            }
+            .lantern {
+                position: absolute;
+                z-index: 2;
+                top: fluid(-20px, -60px);
+                right: fluid(-14px, -64px);
+                width: fluid(22px, 62px);
+                transform-origin: 50% 0;
+                animation: hang 5s ease-in-out infinite;
+                .iron {
+                    fill: $wood;
+                    stroke: $wood;
+                    stroke-width: 2.5;
+                    &.line { fill: none; }
+                }
+                .glass { fill: rgba(255, 243, 220, 0.5); }
+            }
+            .steam {
+                position: absolute;
+                z-index: 2;
+                right: 20%;
+                left: 20%;
+                top: 12%;
+                height: 45%;
+                pointer-events: none;
+                span {
+                    position: absolute;
+                    bottom: 0;
+                    width: 26%;
+                    height: 70%;
+                    border-radius: 50%;
+                    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.5), transparent);
+                    filter: blur(fluid(4px, 10px));
+                    opacity: 0;
+                    animation: steam 5s ease-in infinite;
+                    &:nth-child(1) { right: 6%; }
+                    &:nth-child(2) { right: 38%; animation-delay: 1.6s; }
+                    &:nth-child(3) { right: 68%; animation-delay: 3.1s; }
+                }
+            }
+        }
+    }
+    // طاولة الخشب اللي عليها الاختيارات
+    .table2 {
+        @include wood;
+        position: relative;
+        z-index: 2;
+        border-top: fluid(5px, 10px) solid #5B3822;
+        color: $light;
+        .container {
+            display: flex;
+            gap: fluid(10px, 56px);
+            padding-top: fluid(12px, 30px);
+            padding-bottom: fluid(16px, 40px);
+        }
+        fieldset { min-width: 0; }
+        .m1 { flex: 0.85; }
+        .m2 { flex: 1.1; }
+        .m3 { flex: 1.1; min-width: 0; }
+        legend {
+            float: none;
+            margin-bottom: fluid(3px, 8px);
+            font-family: 'Tajawal-Bold';
+            font-size: fluid(12px, 19px);
+            line-height: 1.4;
+            color: $gold;
+        }
+        .opts {
+            display: flex;
+            flex-direction: column;
+            label {
+                display: flex;
+                align-items: center;
+                gap: fluid(6px, 12px);
+                min-height: fluid(32px, 42px);
+                font-size: fluid(11.5px, 19px);
+                line-height: 1.25;
+                cursor: pointer;
+                &:hover { color: $gold; }
+            }
+            input {
+                appearance: none;
+                flex: none;
+                width: fluid(17px, 24px);
+                height: fluid(17px, 24px);
+                border: 2px solid $gold;
+                cursor: pointer;
+                transition: box-shadow 0.25s $ease;
+                &[type="radio"] { border-radius: 50%; }
+                &:checked { box-shadow: inset 0 0 0 fluid(3px, 4px) $wood, inset 0 0 0 20px $gold; }
+            }
+            small { color: $gold; }
+        }
+        .m3 {
+            .d1 {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: fluid(4px, 12px);
+                margin-bottom: fluid(8px, 18px);
+            }
+            .price {
+                font-family: 'Tajawal-Bold';
+                font-size: fluid(14px, 28px);
+            }
+            .btn-gold { width: 100%; }
+            .added {
+                i { display: inline-block; vertical-align: -0.1em; }
+                margin-top: fluid(6px, 12px);
+                font-size: fluid(11.5px, 18px);
+                a {
+                    color: $gold;
+                    text-decoration: underline;
+                    text-underline-offset: 3px;
+                }
+                &.pop { animation: rowIn 0.4s $ease; }
+            }
+        }
+    }
+}
+.dishstory {
+    padding: fluid(30px, 90px) 0;
+    background-color: var(--bg);
+    .all {
+        display: flex;
+        gap: fluid(12px, 64px);
+    }
+    .t1 { @include band(false); background-color: var(--paper); }
+    .div1 { flex: 1.35; min-width: 0; }
+    .div2 { flex: 1; min-width: 0; }
+    .p1 {
+        @include title(26px, 60px);
+        margin-bottom: fluid(4px, 14px);
+    }
+    .p2 {
+        font-size: fluid(13px, 25px);
+        line-height: 1.8;
+    }
+    li {
+        padding: fluid(5px, 9px) 0;
+        border-bottom: 2px dotted var(--line);
+        font-size: fluid(12.5px, 21px);
+    }
+}
+.dishwith {
+    padding: fluid(28px, 84px) 0 fluid(40px, 100px);
+    background-color: var(--alt);
+    .all > .p1 {
+        @include title(28px, 64px);
+        margin-bottom: fluid(12px, 32px);
+    }
+    .dish .s2 { background-color: var(--paper); }
+    .dish .s2:hover, .dish .s2.on { background-color: var(--red-bg); }
+}
+// ======dish.html :: end======
+
+// ======map.html :: start======
+.foodmap {
+    @include wall;
+    padding: fluid(20px, 50px) 0 fluid(36px, 80px);
+    .all {
+        display: flex;
+        gap: fluid(10px, 70px);
+        .div1 {
+            flex: 1.25;
+            min-width: 0;
+            > .p1 { @include title(27px, 82px, 1.35); }
+            > .p2 {
+                margin-bottom: fluid(8px, 20px);
+                font-size: fluid(12px, 21px);
+            }
+            .chips {
+                gap: fluid(4px, 8px);
+                margin-bottom: fluid(12px, 28px);
+                button {
+                    padding: fluid(7px, 8px) fluid(8px, 18px);
+                    border-color: var(--frame-2);
+                }
+            }
+        }
+        .div2 {
+            flex: 1;
+            min-width: 0;
+            align-self: flex-start;
+            svg {
+                display: block;
+                width: 100%;
+                max-height: 1080px;
+                overflow: visible;
+            }
+        }
+    }
+    .card1 {
+        background-color: var(--paper);
+        box-shadow: 0 fluid(8px, 22px) fluid(18px, 50px) rgba(46, 27, 16, 0.2);
+        .a1 {
+            display: block;
+            overflow: hidden;
+            > img, > .nophoto, > .crop {
+                display: flex;
+                width: 100%;
+                aspect-ratio: 16 / 11;
+                object-fit: cover;
+                background-color: #7A4A20;
+            }
+        }
+        .a2 { padding: fluid(8px, 22px) fluid(10px, 34px) fluid(10px, 26px); }
+        .p1 {
+            @include title(25px, 58px, 1.4);
+            color: var(--red);
+        }
+        .p2 {
+            margin-bottom: fluid(4px, 12px);
+            font-size: fluid(12px, 20px);
+            line-height: 1.6;
+        }
+        li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: fluid(6px, 16px);
+            padding: fluid(7px, 12px) 0;
+            border-top: 1px solid var(--line);
+            h3 {
+                font-family: 'Tajawal-Bold';
+                font-size: fluid(13.5px, 23px);
+                line-height: 1.4;
+                a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 5px; }
+                a:hover { color: var(--red); }
+            }
+            p {
+                font-size: fluid(11px, 17px);
+                line-height: 1.45;
+                color: var(--muted);
+            }
+            button {
+                @include button;
+                flex: none;
+                width: fluid(32px, 48px);
+                height: fluid(32px, 48px);
+                border-radius: 50%;
+                background-color: var(--red-bg);
+                font-size: fluid(16px, 23px);
+            }
+        }
+        // المدينة الجديدة بتفوت زي ورقة
+        &.in {
+            .a1 { animation: curtain 0.7s $ease; }
+            .a1 img { animation: zoomOut 1.1s $ease; }
+            .p1, .p2 { animation: rowIn 0.5s $ease 0.1s both; }
+            li { animation: rowIn 0.5s $ease 0.2s both; }
+        }
+    }
+    // ---------- الرسمة ----------
+    .land {
+        fill: var(--paper);
+        stroke: var(--red);
+        stroke-width: 5;
+        stroke-linejoin: round;
+        stroke-dasharray: 1;
+        animation: draw 2.4s ease-in-out both;
+    }
+    .fill {
+        fill: url(#mapStitch);
+        opacity: 0.3;
+        animation: fade 1.4s ease 1.6s both;
+    }
+    .lake { fill: #7FA3A6; }
+    .sea {
+        path { fill: none; stroke: #7FA3A6; stroke-width: 3; stroke-linecap: round; animation: wave 4s ease-in-out infinite; }
+        text { fill: #41686B; font: 700 22px 'Tajawal-Bold', sans-serif; }
+    }
+    .route {
+        fill: none;
+        stroke: var(--red);
+        stroke-width: 4.5;
+        stroke-dasharray: 9 6;
+    }
+    #mapRouteMask { fill: none; }
+    .pin {
+        cursor: pointer;
+        animation: pinIn 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) calc(1.3s + var(--i) * 0.09s) both;
+        .hit { fill: transparent; }
+        .mark { transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
+        .arch { fill: var(--ink); transition: fill 0.25s ease; }
+        .dot { fill: var(--paper); }
+        text {
+            fill: var(--ink);
+            stroke: var(--paper);
+            stroke-width: 6;
+            stroke-linejoin: round;
+            paint-order: stroke;
+            font: 700 27px 'Tajawal-Bold', sans-serif;
+            transition: fill 0.25s ease;
+        }
+        &:hover .mark { transform: scale(1.2); }
+        &.active {
+            .mark { transform: scale(1.65); }
+            .arch { fill: $red; }
+            .dot { fill: $gold; }
+            text { fill: var(--red); }
+        }
+    }
+}
+// ======map.html :: end======
+
+// ======about.html :: start======
+.day {
+    height: 420vh;
+    .scene {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        height: 100svh;
+        min-height: 420px;
+        margin-top: fluid(-60px, -80px);
+        overflow: hidden;
+        // الكلام بيصير فاتح لما تعتم الدنيا
+        color: color-mix(in srgb, #{$ink}, #{$light} calc(var(--night, 0) * 100%));
+    }
+    .sky {
+        position: absolute;
+        inset: 0;
+        &.s1 { background: linear-gradient(#8C86A6, #E3B79A 62%, #F2CFA0); }
+        &.s2 { background: linear-gradient(#A9CBD0, #F0DFB6 70%, #F6E3B8); opacity: 0; }
+        &.s3 { background: linear-gradient(#8FC0CB, #DCE3CB 70%, #EFE0B8); opacity: 0; }
+        &.s4 { background: linear-gradient(#121B33, #33304E 55%, #7A4A48); opacity: 0; }
+    }
+    .sun, .moon {
+        position: absolute;
+        width: fluid(46px, 110px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        translate: -50% -50%;
+        opacity: 0;
+    }
+    .sun { background-color: #FFD27A; box-shadow: 0 0 fluid(40px, 120px) fluid(10px, 40px) rgba(255, 205, 110, 0.6); }
+    .moon { box-shadow: inset fluid(-9px, -22px) fluid(5px, 12px) 0 0 #FFF0CC; }
+    .town {
+        position: absolute;
+        right: 0;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: fluid(110px, 300px);
+        fill: color-mix(in srgb, #A47B4E, #1A1010 calc(var(--night, 0) * 100%));
+        .windows { fill: #FFC765; opacity: var(--night, 0); }
+    }
+    .container { position: relative; height: 100%; }
+    .all {
+        display: flex;
+        align-items: flex-end;
+        gap: fluid(12px, 90px);
+        height: 100%;
+        .div1 {
+            flex: 1.15;
+            min-width: 0;
+            align-self: center;
+            padding-bottom: fluid(60px, 90px);
+        }
+        .div2 { flex: 1; min-width: 0; max-width: 470px; }
+    }
+    .title {
+        @include title(19px, 40px);
+        margin-bottom: fluid(8px, 22px);
+    }
+    .parts {
+        display: grid;
+        .part {
+            grid-area: 1 / 1;
+            visibility: hidden;
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.45s ease, transform 0.6s $ease, visibility 0s 0.45s;
+            &.on {
+                visibility: visible;
+                opacity: 1;
+                transform: none;
+                transition: opacity 0.5s ease 0.2s, transform 0.7s $ease 0.2s, visibility 0s;
+            }
+        }
+        .s1 {
+            font-family: 'Tajawal-Bold';
+            font-size: fluid(14px, 26px);
+        }
+        .p1 { @include title(31px, 88px, 1.3); }
+        .p2 {
+            max-width: 26em;
+            margin-top: fluid(6px, 14px);
+            font-size: fluid(12.5px, 22px);
+        }
+    }
+    .dots {
+        display: flex;
+        gap: fluid(6px, 10px);
+        margin-top: fluid(14px, 34px);
+        span {
+            width: fluid(18px, 40px);
+            height: fluid(3px, 5px);
+            background-color: currentColor;
+            opacity: 0.3;
+            transition: opacity 0.4s ease;
+            &.on { opacity: 1; }
+        }
+    }
+    .frame {
+        @include arch;
+        --frame: #{$line};
+        --frame-2: #B49664;
+        padding: fluid(6px, 18px) fluid(6px, 18px) 0;
+        height: min(64vh, #{fluid(270px, 660px)});
+        display: grid;
+        box-shadow: inset 0 0 0 2px var(--frame-2), 0 0 calc(var(--night, 0) * 90px) rgba(255, 184, 84, 0.55);
+        .photo {
+            grid-area: 1 / 1;
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            object-fit: cover;
+            border-radius: 999px 999px 0 0;
+            clip-path: inset(100% 0 0 0);
+            transition: clip-path 1s $ease;
+            &.on { clip-path: inset(0); }
+        }
+    }
+    // للي مفعّل "تقليل الحركة": كل الأوقات تحت بعض بدون حركة
+    &.still {
+        height: auto;
+        .scene { position: relative; height: auto; margin-top: 0; }
+        .all { align-items: center; padding: 40px 0 fluid(130px, 320px); }
+        .div1 { padding-bottom: 0; }
+        .parts { gap: 24px; }
+        .part { grid-area: auto; visibility: visible; opacity: 1; transform: none; }
+        .dots { display: none; }
+    }
+}
+.oil {
+    padding: fluid(34px, 100px) 0;
+    background-color: $olive;
+    color: #FFF6E6;
+    .all {
+        display: flex;
+        align-items: center;
+        gap: fluid(14px, 72px);
+    }
+    .div1 {
+        flex: 1.1;
+        min-width: 0;
+        overflow: hidden;
+        aspect-ratio: 1.15;
+        background-color: #5C6335;
+    }
+    .div2 { flex: 1; min-width: 0; }
+    .p1 {
+        @include title(24px, 64px);
+        margin-bottom: fluid(4px, 14px);
+    }
+    .p2 { font-size: fluid(12px, 21px); }
+    .p3 { margin-top: fluid(6px, 14px); font-size: fluid(11px, 18px); color: #E8E3C6; }
+}
+.roots {
+    padding-bottom: fluid(36px, 100px);
+    background-color: var(--bg);
+    text-align: center;
+    .t1 { @include band; }
+    .p1 { @include title(34px, 84px); padding-top: fluid(20px, 60px); }
+    .p2 { max-width: 34em; margin: fluid(4px, 12px) auto; font-size: fluid(13px, 23px); }
+    .p3 { font-size: fluid(11.5px, 18px); color: var(--muted); }
+    .d1 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: fluid(16px, 30px);
+        margin-top: fluid(14px, 32px);
+    }
+}
+// ======about.html :: end======
+
+// ======events.html :: start======
+.evhead {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    height: fluid(240px, 620px);
+    background-color: $wood;
+    color: $light;
+    > img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        animation: zoomOut 2.4s $ease both;
+    }
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(transparent 15%, rgba(30, 15, 8, 0.86) 88%);
+    }
+    .container {
+        position: relative;
+        z-index: 1;
+        padding-bottom: fluid(18px, 54px);
+    }
+    .p1 { @include title(31px, 96px, 1.35); animation: nameIn 0.9s $ease both; }
+    .p2 { font-size: fluid(13px, 24px); }
+}
+.calc {
+    padding: fluid(28px, 90px) 0;
+    background-color: var(--bg);
+    .all {
+        display: flex;
+        gap: fluid(12px, 70px);
+    }
+    .div1 { flex: 1.1; min-width: 0; }
+    .div2 { flex: 1; min-width: 0; }
+    .p1 { @include title(26px, 66px); }
+    .s1 {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0 1em;
+        margin-top: fluid(8px, 20px);
+        font-family: 'Tajawal-Bold';
+        font-size: fluid(12.5px, 21px);
+        b { font-weight: 700; color: var(--red); }
+        #evCount { font-size: fluid(26px, 58px); line-height: 1.2; font-variant-numeric: tabular-nums; }
+    }
+    input[type="range"] {
+        appearance: none;
+        width: 100%;
+        height: fluid(36px, 44px);
+        background: transparent;
+        cursor: pointer;
+        --track: linear-gradient(to left, var(--red) var(--p, 0%), var(--line) var(--p, 0%));
+        &::-webkit-slider-runnable-track { height: fluid(5px, 8px); background: var(--track); }
+        &::-moz-range-track { height: fluid(5px, 8px); background: var(--track); }
+        &::-webkit-slider-thumb {
+            appearance: none;
+            width: fluid(26px, 38px);
+            height: fluid(26px, 38px);
+            margin-top: fluid(-10.5px, -15px);
+            border: fluid(4px, 6px) solid $gold;
+            border-radius: 50%;
+            background-color: $red;
+            box-shadow: 0 3px 10px rgba(46, 27, 16, 0.35);
+        }
+        &::-moz-range-thumb {
+            box-sizing: border-box;
+            width: 34px;
+            height: 34px;
+            border: 5px solid $gold;
+            border-radius: 50%;
+            background-color: $red;
+        }
+    }
+    .picks {
+        display: flex;
+        gap: fluid(5px, 20px);
+        margin-top: fluid(6px, 12px);
+        label { flex: 1; min-width: 0; text-align: center; cursor: pointer; }
+        input { position: absolute; opacity: 0; pointer-events: none; }
+        .a1 {
+            @include arch;
+            display: block;
+            padding: fluid(3px, 9px) fluid(3px, 9px) 0;
+            transition: background-color 0.3s ease, transform 0.4s $ease;
+            img {
+                width: 100%;
+                aspect-ratio: 4 / 5;
+                object-fit: cover;
+                border-radius: 999px 999px 0 0;
+                background-color: #7A4A20;
+            }
+        }
+        .p1 {
+            display: block;
+            padding: fluid(3px, 8px) 0;
+            font-size: fluid(15px, 32px);
+            transition: $transition;
+        }
+        input:checked ~ .a1 { background-color: var(--red-bg); --frame-2: #{$gold}; }
+        input:checked ~ .p1 { background-color: var(--red-bg); color: #FFF6E6; }
+        input:focus-visible ~ .a1 { outline: 3px solid #C8963E; outline-offset: 3px; }
+    }
+    .plan {
+        margin-top: fluid(12px, 28px);
+        padding-top: fluid(8px, 20px);
+        border-top: 2px solid var(--line);
+        li { font-family: 'Tajawal-Bold'; font-size: fluid(14px, 27px); line-height: 1.65; }
+        p { margin-top: fluid(4px, 8px); font-size: fluid(11px, 17px); color: var(--muted); }
+    }
+    .hall {
+        position: sticky;
+        top: 110px;
+        display: grid;
+        grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+        align-content: center;
+        gap: fluid(4px, 14px);
+        padding: fluid(8px, 34px);
+        min-height: 100%;
+        background: var(--alt);
+        &[data-size="l"] { --n: 2; }
+        &[data-size="m"] { --n: 3; }
+        &[data-size="s"] { --n: 4; }
+        span { display: block; animation: trayIn 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--i, 0) * 0.05s) both; }
+        svg { display: block; width: 100%; }
+        .seat { fill: var(--accent); }
+        .free { fill: none; stroke: var(--line); stroke-width: 2; }
+        .rim { fill: $line; }
+        .food { fill: $wood; }
+        .star { fill: $gold; }
+    }
+}
+// حقول زيادة على نموذج الحجز
+.book .container .all .div2 {
+    .m7 {
+        width: 100%;
+        label { display: block; margin-bottom: fluid(2px, 6px); font-family: 'Tajawal-Bold'; font-size: fluid(12px, 18px); }
+    }
+    select, textarea { @extend %field; }
+    select { height: fluid(40px, 56px); }
+}
+// ======events.html :: end======
+
+// ======checkout.html :: start======
+%field {
+    width: 100%;
+    min-width: 0;
+    height: fluid(44px, 56px);
+    padding: 0 fluid(8px, 14px);
+    border: 2px solid var(--field-line);
+    border-radius: 0;
+    background-color: var(--field);
+    color: var(--ink);
+    font-family: 'Tajawal-Medium', sans-serif;
+    font-size: 16px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    &::placeholder { color: var(--muted); opacity: 1; }
+    &:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(200, 150, 62, 0.25); }
+    &[aria-invalid="true"] { border-color: #C0262D; }
+    &:is(textarea) { height: auto; padding-top: 10px; padding-bottom: 10px; resize: vertical; }
+}
+.pay {
+    @include wall;
+    min-height: 72vh;
+    padding: fluid(18px, 60px) 0 fluid(36px, 100px);
+    .all {
+        display: flex;
+        align-items: flex-start;
+        gap: fluid(10px, 56px);
+        > .div1, > .div2 { min-width: 0; }
+        > .div1 { flex: 1.35; }
+        > .div2 { flex: 1; position: sticky; top: fluid(66px, 110px); }
+    }
+    .div1 > .p1 { @include title(27px, 72px); margin-bottom: fluid(6px, 16px); }
+    .switch {
+        display: flex;
+        margin-bottom: fluid(10px, 20px);
+        border: 2px solid var(--edge);
+        label { flex: 1; cursor: pointer; }
+        input { position: absolute; opacity: 0; pointer-events: none; }
+        span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45em;
+            min-height: fluid(42px, 58px);
+            background-color: var(--paper);
+            font-family: 'Tajawal-Bold';
+            font-size: fluid(12.5px, 20px);
+            transition: $transition;
+        }
+        input:checked + span { background-color: var(--pick); color: var(--pick-text); }
+        input:focus-visible + span { outline: 3px solid #C8963E; outline-offset: 2px; }
+    }
+    .field {
+        margin-bottom: fluid(9px, 18px);
+        label { display: block; margin-bottom: fluid(2px, 6px); font-family: 'Tajawal-Bold'; font-size: fluid(12.5px, 18px); }
+        input, textarea { @extend %field; }
+    }
+    .div1 .btn-main { width: 100%; padding-right: 8px; padding-left: 8px; font-size: fluid(12.5px, 20px); }
+    .m6 { min-height: 1.6em; margin-top: 8px; font-family: 'Tajawal-Medium'; &.error { color: #A81F25; } }
+    // الفاتورة: ورقة مشرشرة من تحت
+    .bill {
+        padding-bottom: fluid(18px, 44px);
+        background-color: var(--paper);
+        mask: linear-gradient(#000 0 0) top / 100% calc(100% - 11px) no-repeat, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) bottom / 22px 11px repeat-x;
+        .t1 { @include band; }
+        > *:not(.t1) { margin-right: fluid(8px, 34px); margin-left: fluid(8px, 34px); }
+        .p1 { @include title(25px, 54px); padding-top: fluid(6px, 16px); padding-bottom: fluid(4px, 10px); }
+        li {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: fluid(2px, 10px);
+            padding: fluid(7px, 12px) 0;
+            border-bottom: 2px dotted var(--line);
+            animation: rowIn 0.35s $ease;
+            p { flex: 1 1 fluid(110px, 170px); font-family: 'Tajawal-Bold'; font-size: fluid(12.5px, 20px); line-height: 1.35; }
+            span { min-width: 1.6em; text-align: center; font-family: 'Tajawal-Bold'; }
+            button {
+                width: fluid(32px, 40px);
+                height: fluid(32px, 40px);
+                border: 2px solid var(--accent);
+                border-radius: 50%;
+                background-color: transparent;
+                color: var(--accent);
+                font-size: fluid(15px, 21px);
+                line-height: 1;
+                transition: $transition;
+                &:hover { background-color: var(--red-bg); border-color: var(--red-bg); color: #FFF6E6; }
+            }
+        }
+        .total {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding: fluid(8px, 16px) 0 fluid(4px, 10px);
+            font-family: 'Tajawal-Bold';
+            font-size: fluid(14px, 25px);
+            b { color: var(--red); }
+        }
+    }
+    .done {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: fluid(20px, 40px) 0;
+        text-align: center;
+        .stamp {
+            width: fluid(96px, 170px);
+            fill: none;
+            stroke: var(--red);
+            stroke-width: 5;
+            animation: stamp 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+            path { stroke-width: 8; stroke-dasharray: 70; animation: tick 0.5s ease 0.45s both; }
+        }
+        .p1 { @include title(34px, 80px); outline: none; }
+        .p2 { max-width: 30em; margin-bottom: fluid(12px, 26px); font-size: fluid(13px, 22px); }
+        .d1 { display: flex; flex-direction: column; align-items: center; gap: fluid(10px, 14px); }
+    }
+}
+#cartList small {
+    display: block;
+    font-family: 'Tajawal-Regular';
+    font-size: 0.82em;
+    font-weight: 400;
+}
+// ======checkout.html :: end======
+
+// روابط الفوتر
+footer .links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 fluid(12px, 30px);
+    margin-bottom: fluid(6px, 14px);
+    li a {
+        display: inline-block;
+        padding: fluid(6px, 8px) 0;
+        font-family: 'Tajawal-Bold';
+        font-size: fluid(12.5px, 18px);
+        text-decoration: none !important;
+    }
+}
+
+// حركات الصفحات الفرعية
+@view-transition { navigation: auto; }
+::view-transition-group(dish-photo) { animation-duration: 0.6s; }
+@keyframes nameIn { from { clip-path: inset(-20% -5% -20% 105%); } to { clip-path: inset(-20% -5%); } }
+@keyframes curtain { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes wave { 50% { transform: translateX(9px); } }
+@keyframes pinIn { from { opacity: 0; transform: translateY(-60px); } }
+@keyframes trayIn { from { opacity: 0; transform: scale(0.3) rotate(-60deg); } }
+@keyframes stamp { from { opacity: 0; transform: scale(2.2) rotate(-25deg); } }
+@keyframes tick { from { stroke-dashoffset: 70; } to { stroke-dashoffset: 0; } }
+
+// ===== الحركات =====
+// شكل العناصر قبل ما يوصلها السكرول (custom.js بيضيف show)
+// كلاس js بيتأكد إنه لو الجافاسكريبت ما اشتغل بيضل كل شي ظاهر
+html.js {
+    [data-anim] {
+        --t: calc(var(--d, 0) * 0.12s);
+    }
+    // العناوين: الخط بينكتب من اليمين للشمال
+    [data-anim="title"] {
+        clip-path: inset(-20% -5% -20% 105%);
+        transition: clip-path 1.1s cubic-bezier(0.6, 0, 0.2, 1);
+        &.show { clip-path: inset(-20% -5% -20% -5%); }
+    }
+    // التطريز: غرزة غرزة
+    [data-anim="stitch"] {
+        clip-path: inset(0 0 0 99.5%);
+        transition: clip-path 1.8s steps(22) 0.2s;
+        &.show { clip-path: inset(0); }
+    }
+    [data-anim="stitch-y"] {
+        clip-path: inset(0 0 99.5% 0);
+        transition: clip-path 1.6s steps(9) 0.4s;
+        &.show { clip-path: inset(0); }
+    }
+    // الصور: زي ستارة بتنفتح
+    [data-anim="reveal"] {
+        clip-path: inset(98% 0 0 0);
+        transition: clip-path 1.2s $ease var(--t);
+        &.show { clip-path: inset(0); }
+    }
+    .inside .m3[data-anim="reveal"] {
+        clip-path: inset(98% 0 0 0 round 999px 999px 0 0);
+        &.show { clip-path: inset(0 round 999px 999px 0 0); }
+    }
+    // خطوات المسخّن: القنطرة بتطلع والرقم بينط
+    [data-anim="arch"] {
+        .a1 {
+            clip-path: inset(100% 0 0 0);
+            transition: clip-path 1s $ease calc(var(--d, 0) * 0.22s);
+        }
+        .a2 {
+            transform: scale(0) rotate(-180deg);
+            transition: transform 0.7s cubic-bezier(0.3, 1.7, 0.5, 1) calc(var(--d, 0) * 0.22s + 0.5s);
+        }
+        .p1, .p2 {
+            opacity: 0;
+            transition: opacity 0.6s ease calc(var(--d, 0) * 0.22s + 0.7s);
+        }
+        &.show {
+            .a1 { clip-path: inset(0); }
+            .a2 { transform: none; }
+            .p1, .p2 { opacity: 1; }
+        }
+    }
+    // المنيو: النقط بتنمد من الاسم للسعر
+    [data-anim="row"] {
+        opacity: 0;
+        transition: opacity 0.5s ease calc(var(--d, 0) * 0.09s);
+        .s2 {
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.8s $ease calc(var(--d, 0) * 0.09s + 0.15s);
+        }
+        &.show {
+            opacity: 1;
+            .s2 { transform: none; }
+        }
+    }
+    // العروض: بتدخل من اليمين
+    [data-anim="side"] {
+        opacity: 0;
+        transform: translateX(8%);
+        transition: opacity 0.7s ease, transform 0.9s $ease, background-color 0.3s ease;
+        &.show { opacity: 1; transform: none; }
+    }
+}
+// الواجهة أول ما تفتح الصفحة
+.js .home {
+    --start: 1.3s; // بعد ما يفتح الباب
+    .div1 .p1 b { animation: wordUp 0.9s $ease calc(var(--start) + var(--i) * 0.13s) both; }
+    .div1 .p2, .div1 .d1 { animation: fade 0.8s ease calc(var(--start) + 0.6s) both; }
+    .div2 {
+        .m1 .a1, .m3 .a1 { animation: archUp 1.1s $ease calc(var(--start) + 0.25s) both; }
+        .m2 .a1 { animation: archUp 1.1s $ease var(--start) both; }
+        .a1 img { animation: zoomOut 2.2s $ease var(--start) both; }
+        .steam { animation: fade 1s ease calc(var(--start) + 1.2s) both; }
+    }
+}
+.js.no-intro .home {
+    --start: 0.1s;
+}
+// اللوغو اللي بيطير للسلة
+.fly {
+    position: fixed;
+    z-index: 2000;
+    width: 34px;
+    pointer-events: none;
+}
+@keyframes doorRight { to { transform: rotateY(105deg); } }
+@keyframes doorLeft { to { transform: rotateY(-105deg); } }
+@keyframes introLogo {
+    0% { opacity: 0; transform: scale(0.7); }
+    35%, 70% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.35); }
+}
+@keyframes introEnd { to { visibility: hidden; } }
+@keyframes wordUp { from { transform: translateY(125%) rotate(6deg); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes archUp { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes zoomOut { from { transform: scale(1.35); } }
+@keyframes steam {
+    0% { opacity: 0; transform: translateY(20%) scale(0.7); }
+    35% { opacity: 0.8; }
+    100% { opacity: 0; transform: translateY(-70%) translateX(12%) scale(1.5); }
+}
+@keyframes hang {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+}
+@keyframes flame {
+    0%, 100% { opacity: 1; }
+    45% { opacity: 0.82; }
+    60% { opacity: 0.95; }
+}
+@keyframes timeLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes rowIn { from { opacity: 0; transform: translateX(20px); } }
+@keyframes swing {
+    30% { transform: rotate(-22deg); }
+    65% { transform: rotate(16deg); }
+}
+@keyframes bump {
+    40% { transform: scale(1.35) rotate(-10deg); }
+    70% { transform: scale(0.92) rotate(5deg); }
+}
+// تبديل الوضع الليلي: دائرة بتكبر من مكان الزر
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+//Responsive
+// كل الأحجام ماشية مع fluid، فما بدنا غير لمسات صغيرة للجوال
+//nav
+nav .container {
+    @include down($bp-lg) {
+        position: static;
+        .navbar-brand {
+            gap: 7px;
+            img { width: 32px; }
+            p { font-size: 29px; }
+        }
+        .buttons {
+            gap: 4px;
+            .btn2, .btn3 {
+                width: 42px;
+                height: 42px;
+                font-size: 18px;
+            }
+            .btn3 span { font-size: 11px; }
+            .navbar-toggler {
+                width: 42px;
+                height: 42px;
+                padding: 0;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 5px;
+            }
+        }
+        // القائمة بتنزل فوق الصفحة وما بتزيح المحتوى
+        .navbar-collapse {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            left: 0;
+            background-color: $paper;
+            box-shadow: 0 18px 34px rgba(46, 27, 16, 0.22);
+            &::after {
+                content: "";
+                display: block;
+                height: 27px;
+                background: url('../image/tatreez.svg') center / 27px 27px repeat-x;
+            }
+            ul {
+                flex-direction: column;
+                gap: 0;
+                padding: 8px 20px;
+                li {
+                    border-bottom: 1px solid $sand;
+                    &:last-child { border-bottom: 0; }
+                    a {
+                        padding: 13px 4px !important;
+                        font-size: 17px;
+                        &::after { display: none; }
+                    }
+                }
+            }
+            // الروابط بتدخل ورا بعض
+            &.collapsing, &.show {
+                li { animation: rowIn 0.45s $ease both; }
+                @for $i from 2 through 5 {
+                    li:nth-child(#{$i}) { animation-delay: #{($i - 1) * 0.06}s; }
+                }
+            }
+        }
+    }
+}
+//menu
+.menu .container .all .div2 {
+    @include down($bp-sm) {
+        // السعر بينزل تحت الاسم لأن العمود ضيق
+        li {
+            display: grid !important;
+            grid-template-columns: 1fr auto;
+            gap: 0 4px !important;
+            border-bottom: 1px dotted #B99B6B;
+            .s2 { display: none; }
+            .s3 { grid-row: 2; }
+            .s4 { grid-row: 1 / 3; grid-column: 2; }
+        }
+    }
+}
+
+// للي مفعّل "تقليل الحركة" بجهازه
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+    .intro {
+        display: none !important;
+    }
+    html.js [data-anim] {
+        &, .a1, .a2, .p1, .p2, .s2 {
+            clip-path: none !important;
+            opacity: 1 !important;
+            transform: none !important;
+        }
+    }
+    .steam {
+        display: none;
+    }
+}
+
+// ===== Dark Mode =====
+// ---------- لوحة ألوان الوضع الليلي ----------
+$d-bg:       #17100B;   // خلفية الصفحة     (بدل $cream)
+$d-bg-alt:   #1F160F;   // الأقسام البديلة   (بدل $sand)
+$d-wall:     #2A2018;   // حيط الحجر        (بدل $stone)
+$d-surface:  #2B1E15;   // الورق والكروت    (بدل $paper)
+$d-border:   #57402C;   // الحدود           (بدل $line)
+$d-text:     #F3E6CF;   // النص الأساسي     (بدل $ink)
+$d-muted:    #CDB999;   // النص الثانوي     (بدل $brown)
+$d-red:      #F08A8A;   // أحمر أفتح للنصوص (بدل $red)
+$d-red-bg:   #A82A30;   // أحمر الأزرار
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    &, body {
+        background-color: $d-bg;
+        color: $d-text;
+    }
+
+    // ================= النافبار =================
+    nav {
+        background-color: rgba(42, 32, 24, 0.88);
+        &.scrolled {
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+        }
+        .container {
+            .navbar-brand p { color: $d-text; }
+            ul li a {
+                color: $d-text;
+                &::after { background-color: $gold; }
+                &:hover, &.active { color: $gold; }
+            }
+            .buttons {
+                .btn2 {
+                    color: $gold;
+                    &:hover { background-color: rgba(233, 199, 127, 0.14); }
+                    .i1 { display: none; }
+                    .i2 { display: inline-block; }
+                }
+                .btn3 { background-color: $d-red-bg; }
+                .navbar-toggler span { background-color: $d-text; }
+            }
+            @include down($bp-lg) {
+                .navbar-collapse {
+                    background-color: $d-surface;
+                    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.55);
+                    &::after { background-image: url('../image/tatreez-dark.svg'); }
+                    ul li { border-bottom-color: $d-border; }
+                }
+            }
+        }
+        .thread {
+            background: repeating-linear-gradient(90deg, $gold 0 9px, transparent 9px 13px);
+        }
+    }
+
+    // ================= الواجهة: الفوانيس بتضوي =================
+    .home {
+        background-color: $d-wall;
+        &::before {
+            background: linear-gradient($d-wall 30%, transparent 52%), url('../image/stone-dark.svg') center top / fluid(130px, 260px) auto;
+        }
+        > .container .all {
+            .div1 {
+                .p1 { color: $d-text; }
+                .d1 {
+                    .a1 { background-color: $d-red-bg; }
+                    .a2 {
+                        background-color: #453325;
+                        color: $d-text;
+                        &:hover { color: $gold; }
+                    }
+                }
+            }
+            .div2 {
+                .m1, .m2, .m3 {
+                    .a1 {
+                        background-color: #6E5232;
+                        box-shadow: inset 0 0 0 2px #97703F;
+                        img { filter: brightness(0.9); }
+                    }
+                }
+                .glow {
+                    opacity: 1;
+                    animation: flame 3.5s ease-in-out infinite;
+                }
+                .lantern {
+                    filter: drop-shadow(0 fluid(6px, 16px) fluid(8px, 26px) rgba(255, 178, 70, 0.85));
+                    .iron { fill: #0E0906; stroke: #0E0906; }
+                    .iron.line { fill: none; }
+                    .glass { fill: #FFC765; }
+                }
+            }
+        }
+        .table1 {
+            background-color: #22140C;
+            border-top-color: #3E2616;
+        }
+    }
+
+    // ================= القصة =================
+    .story {
+        background-color: $d-bg;
+        .container .all {
+            .div1 .p3 { color: $d-muted; }
+            .div2 .m2 {
+                background-color: $d-surface;
+                background-image: url('../image/tatreez-dark.svg');
+            }
+        }
+    }
+
+    // ================= الأكلات =================
+    .dishes {
+        background-color: $d-bg-alt;
+        .container .all .div1 .d1 button {
+            border-color: $gold;
+            color: $gold;
+            &:hover { background-color: $gold; color: $ink; }
+        }
+        .div2 .slide .a1 {
+            background-color: $d-surface;
+            box-shadow: 0 fluid(8px, 22px) fluid(18px, 50px) rgba(0, 0, 0, 0.5);
+            .a2 {
+                .p2 { color: $d-muted; }
+                .s2 { background-color: $d-red-bg; }
+            }
+        }
+        .div3 button {
+            color: $d-text;
+            &:hover { color: $gold; }
+            &.active { background-color: $d-red-bg; color: #FFF6E6; }
+        }
+    }
+
+    // ================= الخطوات =================
+    .steps {
+        background-color: #232813;
+        .container .all .div2 .a2 { box-shadow: 0 0 0 fluid(2px, 5px) #232813; }
+    }
+
+    // ================= المنيو =================
+    .menu {
+        background-color: #4A0F13;
+        .container .all {
+            background-color: $d-surface;
+            .t1, .t2 { background-image: url('../image/tatreez-dark.svg'); }
+            .div2 {
+                .m1, .m2, .m3 {
+                    .p1 { color: $d-red; }
+                    li {
+                        border-bottom-color: $d-border;
+                        .s2 { border-bottom-color: #7C6040; }
+                        .s3 { color: $d-muted; }
+                        .s4 {
+                            background-color: #453325;
+                            color: $gold;
+                            &:hover, &.on { background-color: $d-red-bg; color: #FFF6E6; }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // ================= سفرة العيلة =================
+    .family {
+        background-color: $d-bg;
+        .container .all {
+            .div1 .p2 { color: $d-muted; }
+            .div2 {
+                .m1, .m2, .m3 {
+                    border-top-color: $d-border;
+                    &:hover { background-color: $d-bg-alt; }
+                    .a1 { color: $gold; }
+                    .a2 .p2 { color: $d-muted; }
+                    .a4 { background-color: $d-red-bg; }
+                }
+            }
+        }
+    }
+
+    // ================= من جوّا المطعم =================
+    .inside {
+        background-color: $d-bg-alt;
+        .container .all .div1 .p2 { color: $d-muted; }
+    }
+
+    // ================= الحجز =================
+    .book {
+        background: #1B120C url('../image/stone-dark.svg') center top / fluid(130px, 260px) auto;
+        .container .all {
+            background-color: $d-surface;
+            .t1 { background-image: url('../image/tatreez-dark.svg'); }
+            .div1 .p2 { color: $d-muted; }
+            .div2 {
+                .m1, .m2, .m3, .m4 {
+                    input {
+                        background-color: $d-bg;
+                        border-color: #8A6C47;
+                        color: $d-text;
+                        &:focus { border-color: $gold; box-shadow: 0 0 0 4px rgba(233, 199, 127, 0.18); }
+                        &[aria-invalid="true"] { border-color: $d-red; }
+                    }
+                    .s2 button {
+                        border-color: $gold;
+                        color: $gold;
+                        &:hover { background-color: $gold; color: $ink; }
+                    }
+                }
+                .m5 { background-color: $d-red-bg; }
+                .m6 {
+                    &.success { color: #C3CC8E; }
+                    &.error { color: $d-red; }
+                }
+            }
+        }
+    }
+
+    // ================= الطلب والفوتر =================
+    .order { background-color: #22140C; }
+    footer { background-color: #120A06; }
+
+    // ================= الصفحات الفرعية =================
+    --bg: #{$d-bg};
+    --alt: #{$d-bg-alt};
+    --wall: #{$d-wall};
+    --paper: #{$d-surface};
+    --ink: #{$d-text};
+    --muted: #{$d-muted};
+    --red: #{$d-red};
+    --red-bg: #{$d-red-bg};
+    --line: #{$d-border};
+    --soft: #453325;
+    --accent: #{$gold};
+    --frame: #6E5232;
+    --frame-2: #97703F;
+    --edge: #8A6C47;
+    --pick: #{$gold};
+    --pick-text: #{$ink};
+    --field: #{$d-bg};
+    --field-line: #8A6C47;
+    --stone: url('../image/stone-dark.svg');
+    --tatreez: url('../image/tatreez-dark.svg');
+    .dishhero {
+        .glow { opacity: 1 !important; animation: flame 3.5s ease-in-out infinite; }
+        .lantern {
+            filter: drop-shadow(0 fluid(6px, 16px) fluid(8px, 26px) rgba(255, 178, 70, 0.85));
+            .iron { fill: #0E0906 !important; stroke: #0E0906 !important; }
+            .iron.line { fill: none !important; }
+            .glass { fill: #FFC765 !important; }
+        }
+        .table2 { background-color: #22140C; border-top-color: #3E2616; }
+    }
+    .foodmap {
+        .lake { fill: #35575C; }
+        .sea path { stroke: #4E777C; }
+        .sea text { fill: #9CC0C3; }
+    }
+    .oil { background-color: #232813; }
+    .pay .m6.error { color: $d-red; }
+}
