@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="عرس أو جمعة عيلة؟ احسب كم سدر بيلزمك وابعثلنا الطلب.">
+        <title>العزايم والمناسبات | كنعان</title>
+        <!-- ضبط الوضع الليلي مبكراً قبل ظهور الصفحة -->
+        <script>
+            (function () {
+                var root = document.documentElement;
+                root.classList.add('js', 'no-intro');
+                var t;
+                try { t = localStorage.getItem('theme'); } catch (e) {}
+                if (!t) { t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+                root.setAttribute('data-theme', t);
+                root.setAttribute('data-bs-theme', t);
+                // إذا انقطعت حركة الانتقال بين الصفحات بنكمّل عادي
+                addEventListener('pagereveal', function (e) {
+                    if (!e.viewTransition) return;
+                    e.viewTransition.ready.catch(function () {});
+                    e.viewTransition.finished.catch(function () {});
+                });
+            })();
+        </script>
+        <!-- الصفحة بتظهر لما تجهز كاملة، عشان الانتقال ما يقطّع -->
+        <link rel="expect" href="#pageEnd" blocking="render">
+        <!--  استدعاء ملف البوتوستراب (نسخة RTL)  -->
+        <link href="css/Bootstrapvarsio5.css" rel="stylesheet"/>
+        <!-- ملف أيقونات بوتستراب -->
+        <link rel="stylesheet" href="css/bootstrap-icons.min.css"/>
+        <!-- ملف التنسيقات الخاص بي (ناتج من style.scss) -->
+        <link rel="stylesheet" href="css/style.css"/>
+        <!-- أيقونة الموقع -->
+        <link rel="shortcut icon" href="image/favicon.svg" type="image/svg+xml">
+    </head>
+    <body>
+        <main>
+            <!-- start nav -->
+            <nav class="navbar navbar-expand-lg" id="siteHeader">
+                <div class="container">
+                    <a class="navbar-brand" href="index.html">
+                        <img src="image/logo-mark.svg" alt="">
+                        <p>كنعان</p>
+                    </a>
+                    <!-- القائمة (منسدلة على الجوال) -->
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav">
+                            <li class="nav-item">
+                                <a class="nav-link" href="menu.html">المنيو</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="map.html">خريطة الأكل</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="events.html">العزايم</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="about.html">حكايتنا</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="index.html#book">احجز طاولة</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="buttons">
+                        <button type="button" class="btn btn2" aria-label="تبديل الوضع الليلي">
+                            <i class="bi bi-moon-stars i1"></i>
+                            <i class="bi bi-sun i2"></i>
+                        </button>
+                        <a href="checkout.html" class="btn btn3" id="cartBtn" aria-label="طلبك">
+                            <i class="bi bi-basket2"></i>
+                            <span id="cartCount">0</span>
+                        </a>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="القائمة">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
+                    </div>
+                </div>
+                <!-- خيط التطريز اللي بيتعبى مع السكرول -->
+                <span class="thread" id="thread"></span>
+            </nav>
+            <!-- end nav -->
+            <!-- start evhead -->
+            <section class="evhead" id="evhead">
+                <img src="https://images.unsplash.com/photo-1661994215679-cde7c2c5c060?q=85&amp;fm=jpg&amp;fit=crop&amp;w=1920&amp;h=900&amp;crop=focalpoint&amp;fp-x=0.7&amp;fp-y=0.62&amp;fp-z=1.55" alt="سفرة عليها معجنات وكبة">
+                <div class="container">
+                    <h1 class="p1">السفرة علينا، واللمّة عليك</h1>
+                    <p class="p2">أعراس، خطبة، نجاح، أو جمعة عيلة كبيرة.</p>
+                </div>
+            </section>
+            <!-- end evhead -->
+            <!-- start calc -->
+            <section class="calc" id="calc">
+                <div class="container">
+                    <div class="all">
+                        <div class="div1">
+                            <h2 class="p1" data-anim="title">كم سدر بيلزمك؟</h2>
+                            <label class="s1" for="evGuests">كم شخص جاي؟ <b><span id="evCount">60</span> <span id="evUnit">شخص</span></b></label>
+                            <input type="range" id="evGuests" min="10" max="200" step="5" value="60">
+                            <p class="s1" id="evDishLabel">شو الأكلة؟</p>
+                            <div class="picks" id="evDishes" role="radiogroup" aria-labelledby="evDishLabel"></div>
+                            <div class="plan" aria-live="polite">
+                                <ul id="evPlan"></ul>
+                                <p>حسبة تقريبية، وبنأكّدها معك قبل المناسبة.</p>
+                            </div>
+                        </div>
+                        <!-- القاعة: كل سدر حواليه كراسي -->
+                        <div class="div2"><div class="hall" id="evHall" aria-hidden="true"></div></div>
+                    </div>
+                </div>
+            </section>
+            <!-- end calc -->
+            <!-- start book -->
+            <section class="book" id="evBook">
+                <div class="container">
+                    <div class="all">
+                        <span class="t1" data-anim="stitch"></span>
+                        <div class="div1" data-anim="title">
+                            <h2 class="p1">احكيلنا عن المناسبة</h2>
+                            <p class="p2">العدد والأكلة من الحاسبة بيوصلونا مع الرسالة.</p>
+                        </div>
+                        <form class="div2" id="evForm" novalidate>
+                            <div class="m1">
+                                <label for="evName">الاسم</label>
+                                <input type="text" id="evName" autocomplete="name" required>
+                            </div>
+                            <div class="m2">
+                                <label for="evPhone">رقم الجوال</label>
+                                <input type="tel" id="evPhone" autocomplete="tel" required>
+                            </div>
+                            <div class="m3">
+                                <label for="evType">المناسبة</label>
+                                <select id="evType">
+                                    <option>عرس</option>
+                                    <option>خطبة</option>
+                                    <option>نجاح</option>
+                                    <option>جمعة عيلة</option>
+                                    <option>عزومة شغل</option>
+                                    <option>مناسبة</option>
+                                </select>
+                            </div>
+                            <div class="m4">
+                                <label for="evDay">التاريخ</label>
+                                <input type="date" id="evDay" required>
+                            </div>
+                            <div class="m7">
+                                <label for="evNote">ملاحظات (اختياري)</label>
+                                <textarea id="evNote" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="m5"><i class="bi bi-whatsapp"></i> ابعث الطلب على واتساب</button>
+                            <p class="m6" id="evMsg" role="status" aria-live="polite"></p>
+                        </form>
+                    </div>
+                </div>
+            </section>
+            <!-- end book -->
+            <!-- start footer -->
+            <footer>
+                <div class="container">
+                    <div class="all">
+                        <ul class="links">
+                            <li><a href="index.html">الرئيسية</a></li>
+                            <li><a href="menu.html">المنيو</a></li>
+                            <li><a href="map.html">خريطة الأكل</a></li>
+                            <li><a href="events.html">العزايم</a></li>
+                            <li><a href="about.html">حكايتنا</a></li>
+                            <li><a href="index.html#book">احجز طاولة</a></li>
+                            <li><a href="checkout.html">طلبك</a></li>
+                        </ul>
+                        <p class="p1">&copy; <span id="year">2026</span> كنعان. تصميم وتطوير <a href="https://github.com/shahed-alloush" target="_blank" rel="noopener">Shahed Alloush</a></p>
+                        <!-- ذكر أصحاب الصور مطلوب حسب الرخصة -->
+                        <p class="p2">الصور من Unsplash و Pexels، والمسخّن: <a href="https://commons.wikimedia.org/wiki/File:Musakhan.jpg">Amaiursancho5</a>، والكنافة: <a href="https://commons.wikimedia.org/wiki/File:Cheese_Soft_Konafah.jpg">Nabeel Nafisah Sweets</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar">CC BY-SA 4.0</a>)، والحمص: <a href="https://commons.wikimedia.org/wiki/File:Lebanon,_Baalbek,_Lebanese_Hummus.jpg">Vyacheslav Argenberg</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.ar">CC BY 4.0</a>)، والفول: <a href="https://commons.wikimedia.org/wiki/File:Foul_Medamas.jpg">avlxyz</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/deed.ar">CC BY-SA 2.0</a>)، مع قص وتعديل بسيط على الألوان.</p>
+                    </div>
+                </div>
+            </footer>
+            <!-- end footer -->
+        </main>
+
+        <!-- الوضع الليلي -->
+        <script src="js/script.js"></script>
+        <!-- مكتبة بوتستراب 5 -->
+        <script src="js/Bootstrapvarsio5.js"></script>
+        <!-- الأكلات والأسعار -->
+        <script src="js/data.js"></script>
+        <!-- ملف الأكواد والتخصيصات الخاصة بي -->
+        <script src="js/custom.js"></script>
+        <!-- حاسبة العزايم -->
+        <script src="js/events.js"></script>
+        <span id="pageEnd"></span>
+    </body>
+</html>
