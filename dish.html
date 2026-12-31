@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="المكوّنات والحجم والإضافات وقصة الأكلة.">
+        <title>تفاصيل الأكلة | كنعان</title>
+        <!-- ضبط الوضع الليلي مبكراً قبل ظهور الصفحة -->
+        <script>
+            (function () {
+                var root = document.documentElement;
+                root.classList.add('js', 'no-intro');
+                var t;
+                try { t = localStorage.getItem('theme'); } catch (e) {}
+                if (!t) { t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+                root.setAttribute('data-theme', t);
+                root.setAttribute('data-bs-theme', t);
+                // إذا انقطعت حركة الانتقال بين الصفحات بنكمّل عادي
+                addEventListener('pagereveal', function (e) {
+                    if (!e.viewTransition) return;
+                    e.viewTransition.ready.catch(function () {});
+                    e.viewTransition.finished.catch(function () {});
+                });
+            })();
+        </script>
+        <!-- الصفحة بتظهر لما تجهز كاملة، عشان الانتقال ما يقطّع -->
+        <link rel="expect" href="#pageEnd" blocking="render">
+        <!-- الصورة بتكبر من الكرت لصفحة الأكلة -->
+        <script>
+            addEventListener('pagereveal', function (e) {
+                var img = document.getElementById('dishPhoto');
+                if (!e.viewTransition || !img) return;
+                img.style.viewTransitionName = 'dish-photo';
+                function done() { img.style.viewTransitionName = ''; }
+                e.viewTransition.finished.then(done, done);
+            });
+        </script>
+        <!--  استدعاء ملف البوتوستراب (نسخة RTL)  -->
+        <link href="css/Bootstrapvarsio5.css" rel="stylesheet"/>
+        <!-- ملف أيقونات بوتستراب -->
+        <link rel="stylesheet" href="css/bootstrap-icons.min.css"/>
+        <!-- ملف التنسيقات الخاص بي (ناتج من style.scss) -->
+        <link rel="stylesheet" href="css/style.css"/>
+        <!-- أيقونة الموقع -->
+        <link rel="shortcut icon" href="image/favicon.svg" type="image/svg+xml">
+    </head>
+    <body>
+        <main>
+            <!-- start nav -->
+            <nav class="navbar navbar-expand-lg" id="siteHeader">
+                <div class="container">
+                    <a class="navbar-brand" href="index.html">
+                        <img src="image/logo-mark.svg" alt="">
+                        <p>كنعان</p>
+                    </a>
+                    <!-- القائمة (منسدلة على الجوال) -->
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav">
+                            <li class="nav-item">
+                                <a class="nav-link" href="menu.html">المنيو</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="map.html">خريطة الأكل</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="events.html">العزايم</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="about.html">حكايتنا</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="index.html#book">احجز طاولة</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="buttons">
+                        <button type="button" class="btn btn2" aria-label="تبديل الوضع الليلي">
+                            <i class="bi bi-moon-stars i1"></i>
+                            <i class="bi bi-sun i2"></i>
+                        </button>
+                        <a href="checkout.html" class="btn btn3" id="cartBtn" aria-label="طلبك">
+                            <i class="bi bi-basket2"></i>
+                            <span id="cartCount">0</span>
+                        </a>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="القائمة">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
+                    </div>
+                </div>
+                <!-- خيط التطريز اللي بيتعبى مع السكرول -->
+                <span class="thread" id="thread"></span>
+            </nav>
+            <!-- end nav -->
+            <div id="dishPage">
+            <!-- start dishhero -->
+            <section class="dishhero" id="dishhero">
+                <div class="container">
+                    <div class="all">
+                        <div class="div1">
+                            <a class="back" href="menu.html"><i class="bi bi-arrow-right"></i> المنيو</a>
+                            <h1 class="p1" id="dishName"></h1>
+                            <p class="p2" id="dishShort"></p>
+                            <a class="more" id="dishCity" href="map.html"></a>
+                        </div>
+                        <div class="div2">
+                            <svg class="lantern l1" viewBox="0 0 60 170" aria-hidden="true">
+                                <path class="iron" d="M20 2h20M30 0V74M22 74h16M30 74c-9 4-14 10-15 18h30c-1-8-6-14-15-18z"/>
+                                <path class="glass" d="M14 94h32l5 44H9z"/>
+                                <path class="iron line" d="M14 94h32l5 44H9zM30 94v44M21 94l-3 44M39 94l3 44M8 138h44l-5 9H13zM30 147v9"/>
+                            </svg>
+                            <span class="glow"></span>
+                            <div class="steam" id="dishSteam"><span></span><span></span><span></span></div>
+                            <div class="a1"><div class="a2" id="dishPhoto"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- طاولة الخشب: الحجم والإضافات والعدد -->
+                <div class="table2">
+                    <form class="container" id="dishOptions" onsubmit="return false">
+                        <fieldset class="m1">
+                            <legend>الحجم</legend>
+                            <div class="opts" id="dishSizes"></div>
+                        </fieldset>
+                        <fieldset class="m2">
+                            <legend>الإضافات</legend>
+                            <div class="opts" id="dishExtras"></div>
+                        </fieldset>
+                        <div class="m3">
+                            <div class="d1">
+                                <div class="step" role="group" aria-label="العدد">
+                                    <button type="button" id="dishLess" aria-label="أقل">−</button>
+                                    <p id="dishQty" aria-live="polite">1</p>
+                                    <button type="button" id="dishMore" aria-label="أكثر">+</button>
+                                </div>
+                                <p class="price" id="dishPrice"></p>
+                            </div>
+                            <button type="button" class="btn-gold" id="dishAdd" data-add="">أضف للطلب</button>
+                            <p class="added" id="dishAdded" role="status" hidden><i class="bi bi-check-lg"></i> انضافت. <a href="checkout.html">كمّل الطلب</a></p>
+                        </div>
+                    </form>
+                </div>
+            </section>
+            <!-- end dishhero -->
+            <!-- start dishstory -->
+            <section class="dishstory" id="dishstory">
+                <div class="container">
+                    <div class="all">
+                        <div class="div1">
+                            <h2 class="p1" data-anim="title">حكايتها</h2>
+                            <p class="p2" id="dishStory"></p>
+                        </div>
+                        <span class="t1" data-anim="stitch-y"></span>
+                        <div class="div2">
+                            <h2 class="p1" data-anim="title">شو بقلبها</h2>
+                            <ul id="dishIngredients"></ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end dishstory -->
+            <!-- start dishwith -->
+            <section class="dishwith" id="dishwith">
+                <div class="container">
+                    <div class="all">
+                        <h2 class="p1" data-anim="title">بيمشي معها</h2>
+                        <div class="dishgrid" id="dishWith"></div>
+                    </div>
+                </div>
+            </section>
+            <!-- end dishwith -->
+            </div>
+            <!-- إذا الرابط فيه أكلة مش موجودة -->
+            <section class="menufull" id="dishMissing" hidden>
+                <div class="container">
+                    <div class="empty">
+                        <img src="image/logo-mark.svg" alt="">
+                        <h1 class="p1">هالأكلة مش عنا</h1>
+                        <p class="p2">يمكن الرابط قديم. دوّر عليها بالمنيو.</p>
+                        <a class="btn-main" href="menu.html">افتح المنيو</a>
+                    </div>
+                </div>
+            </section>
+            <!-- start footer -->
+            <footer>
+                <div class="container">
+                    <div class="all">
+                        <ul class="links">
+                            <li><a href="index.html">الرئيسية</a></li>
+                            <li><a href="menu.html">المنيو</a></li>
+                            <li><a href="map.html">خريطة الأكل</a></li>
+                            <li><a href="events.html">العزايم</a></li>
+                            <li><a href="about.html">حكايتنا</a></li>
+                            <li><a href="index.html#book">احجز طاولة</a></li>
+                            <li><a href="checkout.html">طلبك</a></li>
+                        </ul>
+                        <p class="p1">&copy; <span id="year">2026</span> كنعان. تصميم وتطوير <a href="https://github.com/shahed-alloush" target="_blank" rel="noopener">Shahed Alloush</a></p>
+                        <!-- ذكر أصحاب الصور مطلوب حسب الرخصة -->
+                        <p class="p2">الصور من Unsplash و Pexels، والمسخّن: <a href="https://commons.wikimedia.org/wiki/File:Musakhan.jpg">Amaiursancho5</a>، والكنافة: <a href="https://commons.wikimedia.org/wiki/File:Cheese_Soft_Konafah.jpg">Nabeel Nafisah Sweets</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar">CC BY-SA 4.0</a>)، والحمص: <a href="https://commons.wikimedia.org/wiki/File:Lebanon,_Baalbek,_Lebanese_Hummus.jpg">Vyacheslav Argenberg</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.ar">CC BY 4.0</a>)، والفول: <a href="https://commons.wikimedia.org/wiki/File:Foul_Medamas.jpg">avlxyz</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/deed.ar">CC BY-SA 2.0</a>)، مع قص وتعديل بسيط على الألوان.</p>
+                    </div>
+                </div>
+            </footer>
+            <!-- end footer -->
+        </main>
+
+        <!-- الوضع الليلي -->
+        <script src="js/script.js"></script>
+        <!-- مكتبة بوتستراب 5 -->
+        <script src="js/Bootstrapvarsio5.js"></script>
+        <!-- الأكلات والأسعار -->
+        <script src="js/data.js"></script>
+        <!-- تعبئة صفحة الأكلة -->
+        <script src="js/dish.js"></script>
+        <!-- ملف الأكواد والتخصيصات الخاصة بي -->
+        <script src="js/custom.js"></script>
+        <span id="pageEnd"></span>
+    </body>
+</html>
