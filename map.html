@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="خريطة فلسطين بالأكل: اضغط على المدينة وشوف شو أكلاتها.">
+        <title>خريطة الأكل | كنعان</title>
+        <!-- ضبط الوضع الليلي مبكراً قبل ظهور الصفحة -->
+        <script>
+            (function () {
+                var root = document.documentElement;
+                root.classList.add('js', 'no-intro');
+                var t;
+                try { t = localStorage.getItem('theme'); } catch (e) {}
+                if (!t) { t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+                root.setAttribute('data-theme', t);
+                root.setAttribute('data-bs-theme', t);
+                // إذا انقطعت حركة الانتقال بين الصفحات بنكمّل عادي
+                addEventListener('pagereveal', function (e) {
+                    if (!e.viewTransition) return;
+                    e.viewTransition.ready.catch(function () {});
+                    e.viewTransition.finished.catch(function () {});
+                });
+            })();
+        </script>
+        <!-- الصفحة بتظهر لما تجهز كاملة، عشان الانتقال ما يقطّع -->
+        <link rel="expect" href="#pageEnd" blocking="render">
+        <!--  استدعاء ملف البوتوستراب (نسخة RTL)  -->
+        <link href="css/Bootstrapvarsio5.css" rel="stylesheet"/>
+        <!-- ملف أيقونات بوتستراب -->
+        <link rel="stylesheet" href="css/bootstrap-icons.min.css"/>
+        <!-- ملف التنسيقات الخاص بي (ناتج من style.scss) -->
+        <link rel="stylesheet" href="css/style.css"/>
+        <!-- أيقونة الموقع -->
+        <link rel="shortcut icon" href="image/favicon.svg" type="image/svg+xml">
+    </head>
+    <body>
+        <main>
+            <!-- start nav -->
+            <nav class="navbar navbar-expand-lg" id="siteHeader">
+                <div class="container">
+                    <a class="navbar-brand" href="index.html">
+                        <img src="image/logo-mark.svg" alt="">
+                        <p>كنعان</p>
+                    </a>
+                    <!-- القائمة (منسدلة على الجوال) -->
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav">
+                            <li class="nav-item">
+                                <a class="nav-link" href="menu.html">المنيو</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="map.html">خريطة الأكل</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="events.html">العزايم</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="about.html">حكايتنا</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="index.html#book">احجز طاولة</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="buttons">
+                        <button type="button" class="btn btn2" aria-label="تبديل الوضع الليلي">
+                            <i class="bi bi-moon-stars i1"></i>
+                            <i class="bi bi-sun i2"></i>
+                        </button>
+                        <a href="checkout.html" class="btn btn3" id="cartBtn" aria-label="طلبك">
+                            <i class="bi bi-basket2"></i>
+                            <span id="cartCount">0</span>
+                        </a>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="القائمة">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
+                    </div>
+                </div>
+                <!-- خيط التطريز اللي بيتعبى مع السكرول -->
+                <span class="thread" id="thread"></span>
+            </nav>
+            <!-- end nav -->
+            <!-- start foodmap -->
+            <section class="foodmap" id="foodmap">
+                <div class="container">
+                    <div class="all">
+                        <div class="div1">
+                            <h1 class="p1">فلسطين على السفرة</h1>
+                            <p class="p2">اضغط على مدينة، وشوف شو بتطبخ.</p>
+                            <div class="chips" id="mapTabs" role="group" aria-label="اختر مدينة"></div>
+                            <div class="card1" id="mapCard" aria-live="polite"></div>
+                        </div>
+                        <div class="div2">
+                            <!-- حدود الخريطة من Natural Earth (بيانات مفتوحة) مع تبسيط -->
+                            <svg viewBox="-24 0 392 980" role="img" aria-label="خريطة فلسطين وعليها مدن الأكلات">
+                                <defs>
+                                    <pattern id="mapStitch" width="36" height="36" patternUnits="userSpaceOnUse"><image href="image/tatreez.svg" width="36" height="36"/></pattern>
+                                    <mask id="mapRouteShow"><path id="mapRouteMask" fill="none" stroke="#fff" stroke-width="12"/></mask>
+                                </defs>
+                                <g class="sea"><path d="M-14 180q8-8 16 0t16 0 16 0"/><path d="M-6 296q8-8 16 0t16 0 16 0"/><path d="M-20 392q8-8 16 0t16 0 16 0"/><text x="58" y="222" transform="rotate(-68 58 222)" text-anchor="middle">البحر المتوسط</text></g>
+                                <path class="land" pathLength="1" d="M295.4 467.3L295.4 484.2L286.2 507.0L287.8 508.7L287.8 514.1L282.4 525.5L283.2 532.3L290.8 550.0L292.4 556.8L290.8 564.0L280.9 583.8L280.1 599.0L277.8 603.6L269.3 611.7L266.3 617.6L265.5 634.5L257.1 645.0L254.0 660.2L241.7 685.5L227.9 732.4L227.9 738.3L232.5 749.7L227.9 761.5L224.0 778.8L224.0 786.0L228.7 801.2L228.7 809.2L216.4 831.6L213.3 841.3L209.5 859.0L207.9 879.3L197.9 906.7L195.6 927.0L190.3 938.0L187.2 953.6L178.8 967.5L173.4 967.5L166.5 953.6L164.9 947.7L165.7 930.4L160.3 904.6L142.7 854.8L141.1 836.7L112.0 753.9L109.7 750.1L96.6 737.5L96.6 730.3L98.9 719.3L92.0 707.5L91.2 696.9L86.6 677.1L54.4 591.4L33.7 525.1L26.7 511.6L32.1 508.2L44.4 496.0L49.0 488.0L59.0 480.4L62.8 472.8L79.0 456.3L86.6 445.3L114.3 398.5L131.9 358.4L136.5 352.0L143.4 328.8L142.7 325.0L145.7 323.3L163.4 269.7L177.2 199.7L178.8 197.5L179.5 186.1L181.1 182.8L180.3 179.4L185.7 158.7L186.4 136.3L188.0 131.3L191.0 129.6L201.8 133.8L211.0 125.4L214.8 113.5L214.1 110.6L211.8 109.3L219.4 70.5L220.2 69.6L218.7 67.9L237.1 69.2L241.7 66.3L247.8 67.1L257.8 64.6L263.2 67.5L268.6 75.5L271.6 76.0L293.1 68.8L300.1 67.9L300.8 64.1L307.0 53.2L308.5 34.6L313.1 21.9L314.6 19.8L317.7 19.4L322.3 27.0L326.2 29.9L326.2 24.5L327.7 22.4L330.8 21.9L332.0 28.8L328.2 60.0L330.9 77.5L331.4 92.5L336.7 122.5L335.8 140.0L333.1 170.1L328.5 169.7L316.9 179.8L317.7 183.6L320.0 184.9L318.5 188.3L321.5 200.1L320.8 201.3L320.0 200.1L319.2 200.9L318.5 203.5L316.9 201.8L318.5 208.5L315.4 208.5L315.4 210.2L317.7 210.2L321.5 217.0L319.2 217.8L316.9 222.4L320.0 224.1L320.0 225.8L316.9 227.5L318.5 229.2L315.4 230.9L316.9 231.3L316.9 232.6L315.4 232.6L316.9 236.4L313.9 237.6L318.5 248.2L316.9 248.2L316.9 246.1L315.4 246.1L315.4 248.2L316.2 257.9L318.5 261.7L316.9 269.3L317.7 273.9L320.0 276.9L316.9 279.0L316.9 280.7L320.0 280.7L316.2 296.3L316.9 301.4L313.9 303.1L315.4 306.0L311.6 312.4L311.6 315.3L313.9 318.3L310.0 321.2L309.3 325.5L309.3 337.3L313.9 353.7L313.1 357.1L310.0 358.0L309.3 360.1L314.6 380.3L312.3 385.0L316.9 398.5L310.0 406.1L300.1 429.7L295.4 466.9Z"/>
+                                <path class="fill" d="M295.4 467.3L295.4 484.2L286.2 507.0L287.8 508.7L287.8 514.1L282.4 525.5L283.2 532.3L290.8 550.0L292.4 556.8L290.8 564.0L280.9 583.8L280.1 599.0L277.8 603.6L269.3 611.7L266.3 617.6L265.5 634.5L257.1 645.0L254.0 660.2L241.7 685.5L227.9 732.4L227.9 738.3L232.5 749.7L227.9 761.5L224.0 778.8L224.0 786.0L228.7 801.2L228.7 809.2L216.4 831.6L213.3 841.3L209.5 859.0L207.9 879.3L197.9 906.7L195.6 927.0L190.3 938.0L187.2 953.6L178.8 967.5L173.4 967.5L166.5 953.6L164.9 947.7L165.7 930.4L160.3 904.6L142.7 854.8L141.1 836.7L112.0 753.9L109.7 750.1L96.6 737.5L96.6 730.3L98.9 719.3L92.0 707.5L91.2 696.9L86.6 677.1L54.4 591.4L33.7 525.1L26.7 511.6L32.1 508.2L44.4 496.0L49.0 488.0L59.0 480.4L62.8 472.8L79.0 456.3L86.6 445.3L114.3 398.5L131.9 358.4L136.5 352.0L143.4 328.8L142.7 325.0L145.7 323.3L163.4 269.7L177.2 199.7L178.8 197.5L179.5 186.1L181.1 182.8L180.3 179.4L185.7 158.7L186.4 136.3L188.0 131.3L191.0 129.6L201.8 133.8L211.0 125.4L214.8 113.5L214.1 110.6L211.8 109.3L219.4 70.5L220.2 69.6L218.7 67.9L237.1 69.2L241.7 66.3L247.8 67.1L257.8 64.6L263.2 67.5L268.6 75.5L271.6 76.0L293.1 68.8L300.1 67.9L300.8 64.1L307.0 53.2L308.5 34.6L313.1 21.9L314.6 19.8L317.7 19.4L322.3 27.0L326.2 29.9L326.2 24.5L327.7 22.4L330.8 21.9L332.0 28.8L328.2 60.0L330.9 77.5L331.4 92.5L336.7 122.5L335.8 140.0L333.1 170.1L328.5 169.7L316.9 179.8L317.7 183.6L320.0 184.9L318.5 188.3L321.5 200.1L320.8 201.3L320.0 200.1L319.2 200.9L318.5 203.5L316.9 201.8L318.5 208.5L315.4 208.5L315.4 210.2L317.7 210.2L321.5 217.0L319.2 217.8L316.9 222.4L320.0 224.1L320.0 225.8L316.9 227.5L318.5 229.2L315.4 230.9L316.9 231.3L316.9 232.6L315.4 232.6L316.9 236.4L313.9 237.6L318.5 248.2L316.9 248.2L316.9 246.1L315.4 246.1L315.4 248.2L316.2 257.9L318.5 261.7L316.9 269.3L317.7 273.9L320.0 276.9L316.9 279.0L316.9 280.7L320.0 280.7L316.2 296.3L316.9 301.4L313.9 303.1L315.4 306.0L311.6 312.4L311.6 315.3L313.9 318.3L310.0 321.2L309.3 325.5L309.3 337.3L313.9 353.7L313.1 357.1L310.0 358.0L309.3 360.1L314.6 380.3L312.3 385.0L316.9 398.5L310.0 406.1L300.1 429.7L295.4 466.9Z"/>
+                                <path class="lake" d="M322 113q9 4 8 20-1 18-9 24-9-8-9-24 0-15 10-20z"/>
+                                <path class="lake" d="M303 402q10 22 5 52-2 30-10 36 4 12-2 30-8 26-10 46-9-14-1-46-2-14-1-26 4-40 9-62 4-18 10-30z"/>
+                                <path id="mapRoute" class="route" mask="url(#mapRouteShow)" d=""/>
+                                <g id="mapPins"></g>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end foodmap -->
+            <!-- start footer -->
+            <footer>
+                <div class="container">
+                    <div class="all">
+                        <ul class="links">
+                            <li><a href="index.html">الرئيسية</a></li>
+                            <li><a href="menu.html">المنيو</a></li>
+                            <li><a href="map.html">خريطة الأكل</a></li>
+                            <li><a href="events.html">العزايم</a></li>
+                            <li><a href="about.html">حكايتنا</a></li>
+                            <li><a href="index.html#book">احجز طاولة</a></li>
+                            <li><a href="checkout.html">طلبك</a></li>
+                        </ul>
+                        <p class="p1">&copy; <span id="year">2026</span> كنعان. تصميم وتطوير <a href="https://github.com/shahed-alloush" target="_blank" rel="noopener">Shahed Alloush</a></p>
+                        <!-- ذكر أصحاب الصور مطلوب حسب الرخصة -->
+                        <p class="p2">الصور من Unsplash و Pexels، والمسخّن: <a href="https://commons.wikimedia.org/wiki/File:Musakhan.jpg">Amaiursancho5</a>، والكنافة: <a href="https://commons.wikimedia.org/wiki/File:Cheese_Soft_Konafah.jpg">Nabeel Nafisah Sweets</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar">CC BY-SA 4.0</a>)، والحمص: <a href="https://commons.wikimedia.org/wiki/File:Lebanon,_Baalbek,_Lebanese_Hummus.jpg">Vyacheslav Argenberg</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.ar">CC BY 4.0</a>)، والفول: <a href="https://commons.wikimedia.org/wiki/File:Foul_Medamas.jpg">avlxyz</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/deed.ar">CC BY-SA 2.0</a>)، مع قص وتعديل بسيط على الألوان.</p>
+                    </div>
+                </div>
+            </footer>
+            <!-- end footer -->
+        </main>
+
+        <!-- الوضع الليلي -->
+        <script src="js/script.js"></script>
+        <!-- مكتبة بوتستراب 5 -->
+        <script src="js/Bootstrapvarsio5.js"></script>
+        <!-- الأكلات والأسعار -->
+        <script src="js/data.js"></script>
+        <!-- الخريطة -->
+        <script src="js/map.js"></script>
+        <!-- ملف الأكواد والتخصيصات الخاصة بي -->
+        <script src="js/custom.js"></script>
+        <span id="pageEnd"></span>
+    </body>
+</html>
